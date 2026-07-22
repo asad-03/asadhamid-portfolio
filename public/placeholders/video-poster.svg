@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200" role="img" aria-labelledby="title desc">
+  <title id="title">Client video placeholder</title>
+  <desc id="desc">Replace with the client testimonial poster and video.</desc>
+  <rect width="900" height="1200" fill="#ddd8ce"/>
+  <circle cx="450" cy="410" r="150" fill="#17191f"/>
+  <path d="M180 1050c24-310 115-455 270-455s246 145 270 455" fill="#17191f"/>
+  <circle cx="450" cy="600" r="78" fill="#2563eb"/>
+  <path d="M430 555l70 45-70 45z" fill="#fff"/>
+  <text x="450" y="1125" text-anchor="middle" font-family="Arial, sans-serif" font-size="28" fill="#17191f">CLIENT VIDEO PLACEHOLDER</text>
+</svg>

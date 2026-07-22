@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1100" role="img" aria-labelledby="title desc">
+  <title id="title">Ahmad portrait placeholder</title>
+  <desc id="desc">Replace this file with Ahmad's transparent background portrait.</desc>
+  <rect width="900" height="1100" fill="#e7e3da"/>
+  <circle cx="450" cy="310" r="165" fill="#17191f"/>
+  <path d="M150 1080c18-330 130-500 300-500s282 170 300 500" fill="#17191f"/>
+  <path d="M80 80h740v940H80z" fill="none" stroke="#2563eb" stroke-width="4" stroke-dasharray="14 18"/>
+  <text x="450" y="1040" text-anchor="middle" font-family="Arial, sans-serif" font-size="30" fill="#2563eb">REPLACE WITH AHMAD'S PNG</text>
+</svg>

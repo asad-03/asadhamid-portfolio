@@ -1,0 +1,109 @@
+<style>
+  :root { --paper:#f4f1e9; --ink:#12151b; --muted:#6d706f; --blue:#2563eb; --lime:#d6ff49; --line:rgba(18,21,27,.16); }
+  .compare { max-width: 1440px; margin: 0 auto; color: var(--ink); }
+  .compare-intro { max-width: 780px; margin-bottom: 34px; }
+  .compare-intro h2 { font: 900 clamp(34px,4vw,58px)/.98 Arial Black,Arial,sans-serif; letter-spacing:-.055em; margin:0 0 14px; }
+  .compare-intro p { color:var(--muted); font-size:16px; line-height:1.6; }
+  .directions { display:grid; gap:30px; }
+  .direction { border:1px solid var(--line); background:var(--paper); padding:20px; cursor:pointer; transition:.25s ease; }
+  .direction:hover,.direction.selected { border-color:var(--blue); box-shadow:0 0 0 2px rgba(37,99,235,.12); transform:translateY(-2px); }
+  .direction-head { display:flex; justify-content:space-between; gap:20px; align-items:flex-start; margin-bottom:18px; }
+  .direction-id { display:flex; gap:12px; align-items:center; }
+  .letter { width:34px; height:34px; display:grid; place-items:center; border-radius:50%; background:var(--blue); color:white; font-weight:900; }
+  .direction h3 { margin:0; font:900 24px/1 Arial Black,Arial,sans-serif; letter-spacing:-.04em; }
+  .direction-head p { margin:5px 0 0; color:var(--muted); font-size:13px; }
+  .recommend { background:var(--lime); border-radius:999px; padding:7px 11px; font-size:10px; font-weight:900; text-transform:uppercase; letter-spacing:.08em; white-space:nowrap; }
+  .preview { background:white; border:1px solid var(--line); padding:18px; overflow:hidden; }
+  .section-label { font-size:9px; font-weight:900; letter-spacing:.12em; text-transform:uppercase; color:var(--blue); }
+  .preview-title { max-width:520px; margin:10px 0 16px; font:900 clamp(22px,3vw,38px)/1 Arial Black,Arial,sans-serif; letter-spacing:-.055em; }
+  .browser { position:relative; overflow:hidden; border:1px solid rgba(18,21,27,.18); border-radius:10px; background:#dfe6f1; }
+  .browser:before { display:block; content:'●  ●  ●'; padding:7px 10px; color:#8b8d91; background:#f7f6f2; border-bottom:1px solid rgba(18,21,27,.12); font-size:7px; letter-spacing:3px; }
+  .browser img { display:block; width:100%; aspect-ratio:16/9; object-fit:cover; object-position:top; transition:transform .45s cubic-bezier(.16,1,.3,1); }
+  .direction:hover .browser img { transform:scale(1.025); }
+  .meta { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:8px; font-size:9px; font-weight:900; text-transform:uppercase; letter-spacing:.08em; }
+  .badge { background:var(--ink); color:white; border-radius:999px; padding:6px 8px; }
+  .project-title { font:900 25px/1 Arial Black,Arial,sans-serif; letter-spacing:-.055em; margin:0 0 8px; }
+  .copy { color:var(--muted); font-size:11px; line-height:1.45; margin:0 0 10px; }
+  .scopes { display:flex; flex-wrap:wrap; gap:5px; }
+  .scopes span { border-bottom:1px solid var(--line); padding:3px 0; margin-right:7px; font-size:8px; font-weight:800; }
+  .view { display:inline-flex; margin-top:12px; font-size:9px; font-weight:900; text-transform:uppercase; }
+  .layout-a { display:grid; grid-template-columns:1.45fr .55fr; gap:18px; }
+  .layout-a .feature-info { display:flex; flex-direction:column; justify-content:flex-end; padding:6px 2px; }
+  .twins { grid-column:1/-1; display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:4px; }
+  .mini { display:grid; grid-template-columns:1fr .72fr; gap:10px; border-top:1px solid var(--line); padding-top:12px; }
+  .mini .project-title { font-size:17px; }
+  .layout-b { display:grid; grid-template-columns:repeat(2,1fr); gap:14px; }
+  .layout-b .feature { grid-column:1/-1; display:grid; grid-template-columns:1.2fr .8fr; gap:16px; background:var(--ink); color:white; padding:14px; }
+  .layout-b .feature .copy { color:rgba(255,255,255,.65); }
+  .layout-b .feature .badge { background:var(--lime); color:var(--ink); }
+  .card-b { border-top:2px solid var(--ink); padding-top:10px; }
+  .layout-c { display:grid; gap:12px; }
+  .row-c { display:grid; grid-template-columns:56px 1.25fr .75fr; gap:14px; align-items:center; border-top:1px solid var(--line); padding-top:12px; }
+  .row-c:first-child { grid-template-columns:56px 1.45fr .55fr; }
+  .number { font:900 18px/1 Arial Black,Arial,sans-serif; color:var(--blue); }
+  .row-c .project-title { font-size:20px; }
+  .notes { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:16px; }
+  .note { border-top:1px solid var(--line); padding-top:8px; }
+  .note strong { display:block; font-size:9px; text-transform:uppercase; margin-bottom:4px; }
+  .note span { color:var(--muted); font-size:9px; line-height:1.35; display:block; }
+  .mobile-strip { display:flex; gap:8px; margin-top:14px; padding-top:14px; border-top:1px dashed var(--line); }
+  .phone { width:92px; border:2px solid var(--ink); border-radius:13px; padding:6px; background:white; }
+  .phone .browser:before { padding:3px 5px; font-size:4px; }
+  .phone .project-title { font-size:9px; margin-top:5px; }
+  .phone .copy { font-size:6px; }
+  .phone-caption { font-size:9px; color:var(--muted); max-width:220px; align-self:center; line-height:1.45; }
+  @media(max-width:800px){ .layout-a,.layout-b .feature,.row-c,.row-c:first-child{grid-template-columns:1fr}.twins,.layout-b{grid-template-columns:1fr}.number{display:none}.notes{grid-template-columns:1fr 1fr}.direction-head{align-items:flex-start}.recommend{white-space:normal}.layout-a .feature-info{padding-top:12px} }
+</style>
+
+<div class="compare">
+  <div class="compare-intro">
+    <span class="section-label">02 / Selected work — direction study</span>
+    <h2>Three screenshot-first portfolio structures.</h2>
+    <p>Each direction keeps Ahmad’s warm light palette, electric blue and lime accents, six-project data model, restrained motion, and editorial developer personality. Click a direction to select it.</p>
+  </div>
+
+  <div class="directions">
+    <section class="direction" data-choice="a" onclick="toggleSelect(this)">
+      <div class="direction-head"><div class="direction-id"><div class="letter">A</div><div><h3>Editorial Feature + Pairs</h3><p>One commanding opener, then two balanced two-column rows, with a strong closing card.</p></div></div><span class="recommend">Recommended</span></div>
+      <div class="preview">
+        <span class="section-label">Selected projects / 06</span><div class="preview-title">Built for real businesses. Designed for daily use.</div>
+        <div class="layout-a">
+          <div class="browser"><img src="/files/project-01.webp" alt="VaporDNA screenshot preview"></div>
+          <div class="feature-info"><div class="meta"><span>01 / 2026</span><span class="badge">Shopify</span></div><h4 class="project-title">VaporDNA</h4><p class="copy">A conversion-focused storefront refresh with a cleaner product journey and flexible merchandising system.</p><div class="scopes"><span>Theme development</span><span>Performance</span><span>Custom sections</span></div><span class="view">View project ↗</span></div>
+          <div class="twins">
+            <div class="mini"><div class="browser"><img src="/files/project-02.webp" alt="UGMONK preview"></div><div><div class="meta"><span>02</span><span>WordPress</span></div><h4 class="project-title">UGMONK</h4><p class="copy">Custom WordPress and responsive UI.</p><span class="view">View ↗</span></div></div>
+            <div class="mini"><div class="browser"><img src="/files/project-03.webp" alt="The Skin Story preview"></div><div><div class="meta"><span>03</span><span>Shopify</span></div><h4 class="project-title">The Skin Story</h4><p class="copy">Store redesign and product UX.</p><span class="view">View ↗</span></div></div>
+          </div>
+        </div>
+        <div class="notes"><div class="note"><strong>Hierarchy</strong><span>Featured title 36–48px; cards 22–30px. Images lead.</span></div><div class="note"><strong>Desktop</strong><span>Full-width feature + two paired rows + closing feature.</span></div><div class="note"><strong>Mobile</strong><span>Image, metadata, title, copy, scope, link. One card per row.</span></div><div class="note"><strong>Motion</strong><span>1.03→1 image settle, 2–4px hover lift, arrow translation.</span></div></div>
+        <div class="mobile-strip"><div class="phone"><div class="browser"><img src="/files/project-01.webp" alt="Mobile preview"></div><div class="project-title">VaporDNA</div><p class="copy">Shopify · 2026<br>Theme development</p></div><p class="phone-caption">Mobile deliberately abandons the desktop grid. Every project becomes a readable screenshot-first editorial stack with no hover dependency.</p></div>
+      </div>
+    </section>
+
+    <section class="direction" data-choice="b" onclick="toggleSelect(this)">
+      <div class="direction-head"><div class="direction-id"><div class="letter">B</div><div><h3>Gallery Grid with Dark Feature</h3><p>A strong dark opening panel followed by consistent two-column screenshot cards.</p></div></div></div>
+      <div class="preview">
+        <span class="section-label">Selected projects / 06</span><div class="preview-title">Selected work for ambitious teams.</div>
+        <div class="layout-b">
+          <div class="feature"><div class="browser"><img src="/files/project-01.webp" alt="VaporDNA preview"></div><div><div class="meta"><span>01 / 2026</span><span class="badge">Shopify</span></div><h4 class="project-title">VaporDNA</h4><p class="copy">Custom storefront development around flexible merchandising.</p><div class="scopes"><span>Theme development</span><span>Performance</span></div><span class="view">View project ↗</span></div></div>
+          <div class="card-b"><div class="browser"><img src="/files/project-02.webp" alt="UGMONK preview"></div><div class="meta" style="margin-top:9px"><span>02 / WordPress</span><span>2026</span></div><h4 class="project-title">UGMONK</h4></div>
+          <div class="card-b"><div class="browser"><img src="/files/project-03.webp" alt="The Skin Story preview"></div><div class="meta" style="margin-top:9px"><span>03 / Shopify</span><span>2026</span></div><h4 class="project-title">The Skin Story</h4></div>
+        </div>
+        <div class="notes"><div class="note"><strong>Hierarchy</strong><span>Very consistent, easy to scan; less editorial variation.</span></div><div class="note"><strong>Desktop</strong><span>Dark full-width feature, then uniform two-column grid.</span></div><div class="note"><strong>Mobile</strong><span>Feature loses dark split and becomes a normal vertical card.</span></div><div class="note"><strong>Motion</strong><span>Card border darkens, screenshot nudges upward, arrow rotates.</span></div></div>
+      </div>
+    </section>
+
+    <section class="direction" data-choice="c" onclick="toggleSelect(this)">
+      <div class="direction-head"><div class="direction-id"><div class="letter">C</div><div><h3>Studio Index</h3><p>A disciplined project index with wide screenshots and compact technical information.</p></div></div></div>
+      <div class="preview">
+        <span class="section-label">Selected projects / 06</span><div class="preview-title">Commerce and content systems, built carefully.</div>
+        <div class="layout-c">
+          <div class="row-c"><div class="number">01</div><div class="browser"><img src="/files/project-01.webp" alt="VaporDNA preview"></div><div><div class="meta"><span class="badge">Shopify</span><span>2026</span></div><h4 class="project-title">VaporDNA</h4><p class="copy">Theme development · Performance · Custom sections</p><span class="view">View project ↗</span></div></div>
+          <div class="row-c"><div class="number">02</div><div class="browser"><img src="/files/project-02.webp" alt="UGMONK preview"></div><div><div class="meta"><span>WordPress</span><span>2026</span></div><h4 class="project-title">UGMONK</h4><p class="copy">Custom WordPress · Responsive UI</p></div></div>
+          <div class="row-c"><div class="number">03</div><div class="browser"><img src="/files/project-03.webp" alt="The Skin Story preview"></div><div><div class="meta"><span>Shopify</span><span>2026</span></div><h4 class="project-title">The Skin Story</h4><p class="copy">Store redesign · Product UX</p></div></div>
+        </div>
+        <div class="notes"><div class="note"><strong>Hierarchy</strong><span>Technical and disciplined; project names stay modest.</span></div><div class="note"><strong>Desktop</strong><span>Six full-width rows with a featured first row.</span></div><div class="note"><strong>Mobile</strong><span>Rows become screenshot-first cards; index moves into metadata.</span></div><div class="note"><strong>Motion</strong><span>Number color transition, image settle, hairline sweep on entry.</span></div></div>
+      </div>
+    </section>
+  </div>
+</div>
