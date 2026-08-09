@@ -1,217 +1,144 @@
-import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import type { ComponentProps, ReactNode } from "react";
+import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { useReducedMotion } from "motion/react";
-import { Testimonials, getSwipeDirection } from "@/components/testimonials";
+import type { SwiperProps } from "swiper/react";
+import { Testimonials } from "@/components/testimonials";
 
-vi.mock("motion/react", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("motion/react")>();
-  return { ...actual, useReducedMotion: vi.fn(() => false) };
-});
+const mocks = vi.hoisted(() => ({
+  swiperProps: null as SwiperProps | null,
+}));
 
-let pausedState = new WeakMap<HTMLMediaElement, boolean>();
-let playMock: ReturnType<typeof vi.spyOn>;
-let pauseMock: ReturnType<typeof vi.spyOn>;
-let scrollIntoViewMock: ReturnType<typeof vi.fn>;
+type TestSwiperProps = SwiperProps & {
+  children?: ReactNode;
+  "data-cursor-mode"?: string;
+};
 
-function videos(): HTMLVideoElement[] {
-  return screen.getAllByLabelText(/^Client testimonial video \d$/);
-}
+vi.mock("swiper/react", () => ({
+  Swiper: ({ children, className, ...props }: TestSwiperProps) => {
+    mocks.swiperProps = props;
+    return (
+      <div
+        className={className}
+        data-cursor-mode={props["data-cursor-mode"]}
+        data-testid="testimonial-swiper"
+      >
+        {children}
+      </div>
+    );
+  },
+  SwiperSlide: ({ children, ...props }: ComponentProps<"div">) => (
+    <div {...props}>{children}</div>
+  ),
+}));
 
-function currentIndex(container: HTMLElement): number {
-  return Array.from(container.querySelectorAll(".testimonial-video-card")).findIndex(
-    (card) => card.getAttribute("data-current") === "true",
-  );
-}
+vi.mock("swiper/modules", () => ({
+  A11y: { name: "A11y" },
+  Keyboard: { name: "Keyboard" },
+  Navigation: { name: "Navigation" },
+  Pagination: { name: "Pagination" },
+}));
+
+vi.mock("@/components/motion/motion-provider", () => ({
+  useMotionContext: () => ({
+    ready: false,
+    reducedMotion: false,
+    coarsePointer: false,
+    hoverCapable: true,
+  }),
+}));
+
+vi.mock("@/components/motion/reveal-text", () => ({
+  RevealText: ({ text }: { text: string }) => <h2>{text}</h2>,
+}));
+
+vi.mock("@/hooks/use-testimonial-motion", () => ({
+  useTestimonialMotion: vi.fn(),
+}));
 
 beforeEach(() => {
-  vi.mocked(useReducedMotion).mockReturnValue(false);
-  pausedState = new WeakMap<HTMLMediaElement, boolean>();
-  scrollIntoViewMock = vi.fn();
-  Object.defineProperty(HTMLElement.prototype, "scrollIntoView", {
-    configurable: true,
-    value: scrollIntoViewMock,
-  });
-  Object.defineProperty(HTMLMediaElement.prototype, "paused", {
-    configurable: true,
-    get() {
-      return pausedState.get(this) ?? true;
-    },
-  });
-  playMock = vi.spyOn(HTMLMediaElement.prototype, "play").mockImplementation(function (this: HTMLMediaElement) {
-    pausedState.set(this, false);
-    return Promise.resolve();
-  });
-  pauseMock = vi.spyOn(HTMLMediaElement.prototype, "pause").mockImplementation(function (this: HTMLMediaElement) {
-    pausedState.set(this, true);
-  });
+  mocks.swiperProps = null;
 });
 
-afterEach(() => {
-  cleanup();
-  vi.restoreAllMocks();
-});
+afterEach(cleanup);
 
 describe("Testimonials", () => {
-  it("renders exactly five real video-only cards", () => {
+  it("renders five distinct draft text reviews without testimonial media or playback controls", () => {
     const { container } = render(<Testimonials />);
-    const renderedVideos = videos();
+    const cards = Array.from(
+      container.querySelectorAll<HTMLElement>(".testimonial-review-card"),
+    );
 
-    expect(renderedVideos).toHaveLength(5);
-    expect(container.querySelectorAll(".testimonial-video-card")).toHaveLength(5);
-    expect(container.querySelectorAll(".testimonial-video-card__control")).toHaveLength(5);
-    renderedVideos.forEach((video, index) => {
-      expect(video).toHaveAttribute("src", `/testimonials/client-0${index + 1}.mp4`);
-      expect(video).toHaveAttribute("preload", "metadata");
-      expect(video).toHaveAttribute("playsinline");
-      expect(video).not.toHaveAttribute("poster");
-      expect(video).not.toHaveAttribute("autoplay");
-      expect(video).not.toHaveAttribute("loop");
-    });
-    expect(container.querySelector("blockquote")).not.toBeInTheDocument();
-    expect(container.querySelector(".testimonial-card__fallback")).not.toBeInTheDocument();
-    expect(container.querySelector(".testimonial-card__content")).not.toBeInTheDocument();
-    expect(container.querySelector(".testimonial-card__duration")).not.toBeInTheDocument();
-    expect(container.querySelector(".testimonial-card__index")).not.toBeInTheDocument();
-  });
-
-  it("renders always-enabled accessible carousel controls", () => {
-    render(<Testimonials />);
-
-    expect(screen.getByRole("button", { name: "Previous testimonial video" })).toBeEnabled();
-    expect(screen.getByRole("button", { name: "Next testimonial video" })).toBeEnabled();
-  });
-
-  it("uses first-person client-video wording without UGC", () => {
-    const { container } = render(<Testimonials />);
-
-    expect(screen.getByText("Client video feedback")).toBeInTheDocument();
+    expect(cards).toHaveLength(5);
+    expect(container.querySelectorAll("blockquote")).toHaveLength(5);
+    expect(container.querySelectorAll(".testimonial-review-card__client")).toHaveLength(5);
+    expect(new Set(cards.map((card) => card.querySelector("blockquote")?.textContent))).toHaveLength(5);
     expect(
-      screen.getByRole("heading", { name: "Real clients. In their own words." }),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByText(
-        "Short video feedback from clients I have worked with across Shopify, WordPress, and agency development projects.",
+      Array.from(
+        container.querySelectorAll<HTMLElement>(".testimonial-review-card__client"),
+        (client) => client.textContent?.replace(/^—\s*/, ""),
       ),
-    ).toBeInTheDocument();
-    expect(container).not.toHaveTextContent(/UGC/i);
-    expect(videos()).toHaveLength(5);
-    expect(screen.getByRole("button", { name: "Previous testimonial video" })).toBeEnabled();
-    expect(screen.getByRole("button", { name: "Next testimonial video" })).toBeEnabled();
+    ).toEqual([
+      "Ethan Miller",
+      "Olivia Carter",
+      "Daniel Brooks",
+      "Sophia Bennett",
+      "Michael Reynolds",
+    ]);
+    expect(container.querySelector("video")).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /play|pause/i })).not.toBeInTheDocument();
   });
 
-  it("plays only after a direct click with sound enabled", async () => {
+  it("exposes a labeled carousel with semantic arrow controls and pagination", () => {
     render(<Testimonials />);
-    const firstVideo = videos()[0];
 
-    fireEvent.click(screen.getByRole("button", { name: "Play Client testimonial video 1" }));
-
-    await screen.findByRole("button", { name: "Pause Client testimonial video 1" });
-    expect(firstVideo.muted).toBe(false);
-    expect(firstVideo.volume).toBe(1);
-    expect(playMock).toHaveBeenCalledTimes(1);
+    expect(screen.getByRole("region", { name: "Client reviews carousel" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Previous review" })).toBeEnabled();
+    expect(screen.getByRole("button", { name: "Next review" })).toBeEnabled();
+    expect(screen.getByRole("group", { name: "Choose a review" })).toBeInTheDocument();
   });
 
-  it("pauses the previous video before starting another", async () => {
-    render(<Testimonials />);
-    fireEvent.click(screen.getByRole("button", { name: "Play Client testimonial video 1" }));
-    await screen.findByRole("button", { name: "Pause Client testimonial video 1" });
-
-    fireEvent.click(screen.getByRole("button", { name: "Play Client testimonial video 2" }));
-
-    await screen.findByRole("button", { name: "Pause Client testimonial video 2" });
-    expect(pauseMock).toHaveBeenCalled();
-    expect(screen.getByRole("button", { name: "Play Client testimonial video 1" })).toBeInTheDocument();
-  });
-
-  it("clears playback state on native pause and ended events", async () => {
-    render(<Testimonials />);
-    const firstVideo = videos()[0];
-    fireEvent.click(screen.getByRole("button", { name: "Play Client testimonial video 1" }));
-    await screen.findByRole("button", { name: "Pause Client testimonial video 1" });
-
-    fireEvent.pause(firstVideo);
-    expect(screen.getByRole("button", { name: "Play Client testimonial video 1" })).toBeInTheDocument();
-
-    fireEvent.play(firstVideo);
-    expect(screen.getByRole("button", { name: "Pause Client testimonial video 1" })).toBeInTheDocument();
-    fireEvent.ended(firstVideo);
-    expect(screen.getByRole("button", { name: "Play Client testimonial video 1" })).toBeInTheDocument();
-  });
-
-  it("keeps the paused state when playback is rejected", async () => {
-    playMock.mockRejectedValueOnce(new Error("blocked"));
+  it("configures exact 3/2/1 slides without autoplay or partial-card widths", () => {
     render(<Testimonials />);
 
-    fireEvent.click(screen.getByRole("button", { name: "Play Client testimonial video 1" }));
-
-    await waitFor(() => {
-      expect(screen.getByRole("button", { name: "Play Client testimonial video 1" })).toBeInTheDocument();
+    expect(mocks.swiperProps).toMatchObject({
+      slidesPerView: 1,
+      spaceBetween: 16,
+      autoplay: false,
+      breakpoints: {
+        768: { slidesPerView: 2, spaceBetween: 24 },
+        1101: { slidesPerView: 3, spaceBetween: 28 },
+      },
     });
   });
 
-  it("wraps next and previous navigation without starting playback", () => {
+  it("enables arrows, clickable pagination, keyboard input, and drag/swipe", () => {
+    render(<Testimonials />);
+
+    expect(mocks.swiperProps).toMatchObject({
+      allowTouchMove: true,
+      simulateTouch: true,
+      grabCursor: false,
+      keyboard: { enabled: true, onlyInViewport: true },
+      navigation: expect.objectContaining({
+        nextEl: ".testimonials__nav--next",
+        prevEl: ".testimonials__nav--previous",
+      }),
+      pagination: expect.objectContaining({
+        bulletElement: "button",
+        clickable: true,
+        el: ".testimonials__pagination",
+      }),
+    });
+  });
+
+  it("retains the custom Drag cursor state only on the Swiper interaction surface", () => {
     const { container } = render(<Testimonials />);
-    const next = screen.getByRole("button", { name: "Next testimonial video" });
-    const previous = screen.getByRole("button", { name: "Previous testimonial video" });
 
-    for (let index = 0; index < 4; index += 1) fireEvent.click(next);
-    expect(currentIndex(container)).toBe(4);
-    fireEvent.click(next);
-    expect(currentIndex(container)).toBe(0);
-    fireEvent.click(previous);
-    expect(currentIndex(container)).toBe(4);
-    expect(playMock).not.toHaveBeenCalled();
-    expect(scrollIntoViewMock).toHaveBeenLastCalledWith({
-      behavior: "smooth",
-      block: "nearest",
-      inline: "center",
-    });
-  });
-
-  it("pauses playback during navigation", async () => {
-    render(<Testimonials />);
-    fireEvent.click(screen.getByRole("button", { name: "Play Client testimonial video 1" }));
-    await screen.findByRole("button", { name: "Pause Client testimonial video 1" });
-
-    fireEvent.click(screen.getByRole("button", { name: "Next testimonial video" }));
-
-    expect(screen.getByRole("button", { name: "Play Client testimonial video 1" })).toBeInTheDocument();
-    expect(pauseMock).toHaveBeenCalled();
-    expect(playMock).toHaveBeenCalledTimes(1);
-  });
-
-  it("supports carousel arrow keys but preserves video keyboard behavior", () => {
-    const { container } = render(<Testimonials />);
-    const region = screen.getByRole("region", { name: "Testimonial video carousel" });
-
-    fireEvent.keyDown(region, { key: "ArrowRight" });
-    expect(currentIndex(container)).toBe(1);
-    fireEvent.keyDown(region, { key: "ArrowLeft" });
-    expect(currentIndex(container)).toBe(0);
-    fireEvent.keyDown(videos()[0], { key: "ArrowRight" });
-    expect(currentIndex(container)).toBe(0);
-  });
-
-  it("uses immediate scrolling when reduced motion is requested", () => {
-    vi.mocked(useReducedMotion).mockReturnValue(true);
-    render(<Testimonials />);
-
-    fireEvent.click(screen.getByRole("button", { name: "Next testimonial video" }));
-
-    expect(scrollIntoViewMock).toHaveBeenLastCalledWith({
-      behavior: "auto",
-      block: "nearest",
-      inline: "center",
-    });
-  });
-});
-
-describe("getSwipeDirection", () => {
-  it("maps threshold swipe intent and ignores minor movement", () => {
-    expect(getSwipeDirection(-60, 0)).toBe(1);
-    expect(getSwipeDirection(60, 0)).toBe(-1);
-    expect(getSwipeDirection(0, -500)).toBe(1);
-    expect(getSwipeDirection(0, 500)).toBe(-1);
-    expect(getSwipeDirection(30, 200)).toBe(0);
+    expect(screen.getByTestId("testimonial-swiper")).toHaveAttribute(
+      "data-cursor-mode",
+      "drag",
+    );
+    expect(container.querySelector('[data-cursor-mode="play"]')).not.toBeInTheDocument();
+    expect(container.querySelector('[data-cursor-mode="pause"]')).not.toBeInTheDocument();
   });
 });

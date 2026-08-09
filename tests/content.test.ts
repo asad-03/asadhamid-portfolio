@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { siteContent } from "@/lib/content";
 import type { Project } from "@/lib/content";
@@ -10,6 +11,10 @@ const supportedPlatforms = new Set([
 ]);
 
 describe("siteContent", () => {
+  it("uses Asad Hamid as the live owner identity", () => {
+    expect(siteContent.identity.name).toBe("Asad Hamid");
+  });
+
   it("contains exactly six featured projects", () => {
     expect(siteContent.projects).toHaveLength(6);
     expect(new Set(siteContent.projects.map((project) => project.id)).size).toBe(6);
@@ -45,16 +50,38 @@ describe("siteContent", () => {
     ]);
   });
 
-  it("uses WhatsApp as the primary contact", () => {
-    expect(siteContent.contact.whatsappPhone).toBe("923438449566");
-    expect(siteContent.contact.whatsappMessage.length).toBeGreaterThan(10);
+  it("preserves project-specific artwork accents independently of the site brand", () => {
+    expect(siteContent.projects.map((project) => project.accent)).toEqual([
+      "#d6ff49",
+      "#9bc6ff",
+      "#ffd9ca",
+      "#d4ccff",
+      "#b8e6bd",
+      "#ffc36e",
+    ]);
   });
 
-  it("stores Ahmad's verified email and LinkedIn profile", () => {
-    expect(siteContent.contact.email).toBe("ahmadanwer68@gmail.com");
-    expect(siteContent.contact.linkedin).toBe(
-      "https://www.linkedin.com/in/ahmad-anwer-099a431b3/",
+  it("uses Asad's current phone and WhatsApp details", () => {
+    expect(siteContent.contact.phoneDisplay).toBe("+92 334 4029197");
+    expect(siteContent.contact.whatsappPhone).toBe("923344029197");
+    expect(siteContent.contact.whatsappMessage).toBe(
+      "Hi Asad, I’d like to discuss a project with you.",
     );
+  });
+
+  it("uses Asad's current email and LinkedIn profile", () => {
+    expect(siteContent.contact.email).toBe("asadhamid3@gmail.com");
+    expect(siteContent.contact.linkedin).toBe(
+      "https://www.linkedin.com/in/asad-hamid/",
+    );
+  });
+
+  it("removes Ahmad's previous contact values from live content", () => {
+    const liveContent = JSON.stringify(siteContent);
+
+    expect(liveContent).not.toContain("923438449566");
+    expect(liveContent).not.toContain("ahmadanwer68@gmail.com");
+    expect(liveContent).not.toContain("ahmad-anwer-099a431b3");
   });
 
   it("does not retain unsupported outcome claims", () => {
@@ -113,39 +140,90 @@ describe("siteContent", () => {
     }
   });
 
-  it("contains exactly five minimal testimonial video records", () => {
-    expect(siteContent.testimonials).toHaveLength(5);
-    expect(new Set(siteContent.testimonials.map((testimonial) => testimonial.id)).size).toBe(5);
-    expect(siteContent.testimonials.map((testimonial) => testimonial.video)).toEqual([
-      "/testimonials/client-01.mp4",
-      "/testimonials/client-02.mp4",
-      "/testimonials/client-03.mp4",
-      "/testimonials/client-04.mp4",
-      "/testimonials/client-05.mp4",
-    ]);
-    expect(siteContent.testimonials.map((testimonial) => testimonial.label)).toEqual([
-      "Client testimonial video 1",
-      "Client testimonial video 2",
-      "Client testimonial video 3",
-      "Client testimonial video 4",
-      "Client testimonial video 5",
+  it("keeps the four services in their approved order", () => {
+    expect(siteContent.services.map(({ number, title }) => ({ number, title }))).toEqual([
+      { number: "01", title: "Shopify Development" },
+      { number: "02", title: "WordPress & WooCommerce" },
+      { number: "03", title: "Webflow Development" },
+      { number: "04", title: "Agency Development Support" },
     ]);
   });
 
-  it("does not retain testimonial poster or identity metadata", () => {
+  it("defines the Webflow service and preserves agency support copy", () => {
+    const webflow = siteContent.services[2];
+    const agency = siteContent.services[3];
+
+    expect(webflow.description).toBe(
+      "High-end Webflow builds with responsive layouts, custom interactions, smooth animations, and clean CMS structures for brands that want a polished, modern web experience.",
+    );
+    expect(webflow.capabilities).toEqual([
+      "Webflow",
+      "CMS",
+      "GSAP",
+      "Interactions",
+      "Responsive builds",
+    ]);
+    expect(agency).toMatchObject({
+      number: "04",
+      title: "Agency Development Support",
+      description:
+        "Reliable white-label implementation for agencies that need pixel-accurate builds, clear communication, and dependable delivery.",
+      capabilities: ["Figma to code", "QA", "Retainers", "Overflow support", "Documentation"],
+    });
+  });
+
+  it("contains exactly five minimal temporary review records", () => {
+    expect(siteContent.testimonials).toHaveLength(5);
+    expect(new Set(siteContent.testimonials.map((testimonial) => testimonial.id)).size).toBe(5);
+    expect(new Set(siteContent.testimonials.map((testimonial) => testimonial.quote))).toHaveLength(5);
+    expect(siteContent.testimonials.map((testimonial) => testimonial.client)).toEqual([
+      "Ethan Miller",
+      "Olivia Carter",
+      "Daniel Brooks",
+      "Sophia Bennett",
+      "Michael Reynolds",
+    ]);
+
     for (const testimonial of siteContent.testimonials) {
-      expect(Object.keys(testimonial).sort()).toEqual(["id", "label", "video"]);
+      expect(testimonial.quote.length).toBeGreaterThan(100);
+    }
+
+    expect(siteContent.testimonials.map((testimonial) => testimonial.quote)).toEqual(
+      expect.arrayContaining([
+        expect.stringMatching(/Shopify design.*storefront/i),
+        expect.stringMatching(/landing pages.*conversion/i),
+        expect.stringMatching(/WordPress site.*generate leads/i),
+        expect.stringMatching(/Webflow build.*animations/i),
+        expect.stringMatching(/Changes were handled quickly.*communication stayed clear/i),
+      ]),
+    );
+  });
+
+  it("keeps the temporary testimonial disclaimer beside the content source", () => {
+    const contentSource = readFileSync("lib/content.ts", "utf8");
+
+    expect(contentSource).toContain("// Temporary draft testimonial copy and client names.");
+    expect(contentSource).toContain("// Replace with verified client reviews before launch.");
+  });
+
+  it("keeps each review to quote and client text without video metadata", () => {
+    for (const testimonial of siteContent.testimonials) {
+      expect(Object.keys(testimonial).sort()).toEqual(["client", "id", "quote"]);
+      expect(testimonial).not.toHaveProperty("video");
+      expect(testimonial).not.toHaveProperty("label");
       expect(testimonial).not.toHaveProperty("poster");
-      expect(testimonial).not.toHaveProperty("quote");
       expect(testimonial).not.toHaveProperty("name");
       expect(testimonial).not.toHaveProperty("company");
+      expect(testimonial).not.toHaveProperty("role");
+      expect(testimonial).not.toHaveProperty("avatar");
+      expect(testimonial).not.toHaveProperty("rating");
       expect(testimonial).not.toHaveProperty("project");
       expect(testimonial).not.toHaveProperty("projectType");
       expect(testimonial).not.toHaveProperty("duration");
     }
   });
 
-  it("uses Ahmad's approved first-person About biography", () => {
+  it("retains the approved first-person About structure", () => {
     expect(siteContent.about.body).toContain("I work directly");
     expect(siteContent.about.body).toContain("My approach");
     expect(siteContent.about.body).not.toMatch(

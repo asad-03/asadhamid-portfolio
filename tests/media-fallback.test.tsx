@@ -27,6 +27,22 @@ describe("MediaFallback", () => {
     );
   });
 
+  it("preloads an explicitly designated above-the-fold image", () => {
+    render(
+      <MediaFallback
+        src="/images/ahmad-portrait.png"
+        fallbackSrc="/placeholders/portrait.svg"
+        alt="Asad Hamid portrait"
+        sizes="(max-width: 767px) 78vw, 42vw"
+        preload
+      />,
+    );
+
+    expect(
+      document.head.querySelector('link[rel="preload"][as="image"]'),
+    ).not.toBeNull();
+  });
+
   it("uses the fallback only after the supplied image fails", () => {
     renderMedia();
     const image = screen.getByRole("img", { name: "Project screenshot" });

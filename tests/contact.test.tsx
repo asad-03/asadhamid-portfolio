@@ -1,42 +1,66 @@
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { Contact } from "@/components/contact";
 
 afterEach(cleanup);
 
 describe("Contact", () => {
-  it("uses Ahmad's verified email address", () => {
-    render(<Contact />);
+  it("promotes WhatsApp and email as equal semantic contact channels", () => {
+    const { container } = render(<Contact />);
+    const channels = container.querySelector(".contact__channels");
 
-    expect(screen.getByRole("link", { name: "ahmadanwer68@gmail.com" })).toHaveAttribute(
-      "href",
-      "mailto:ahmadanwer68@gmail.com",
+    expect(channels).not.toBeNull();
+    const links = within(channels as HTMLElement).getAllByRole("link");
+    expect(links).toHaveLength(2);
+    expect(links[0]).toHaveClass("contact__channel");
+    expect(links[1]).toHaveClass("contact__channel");
+    expect(links[0]).toHaveAttribute(
+      "aria-label",
+      "Contact Asad on WhatsApp at +92 334 4029197",
     );
+    expect(links[0]).toHaveAttribute(
+      "href",
+      "https://wa.me/923344029197?text=Hi%20Asad%2C%20I%E2%80%99d%20like%20to%20discuss%20a%20project%20with%20you.",
+    );
+    expect(links[1]).toHaveAttribute(
+      "aria-label",
+      "Email Asad at asadhamid3@gmail.com",
+    );
+    expect(links[1]).toHaveAttribute("href", "mailto:asadhamid3@gmail.com");
   });
 
-  it("opens Ahmad's verified LinkedIn profile safely", () => {
+  it("preserves Asad's LinkedIn profile as a supporting external link", () => {
     render(<Contact />);
     const link = screen.getByRole("link", { name: "LinkedIn" });
 
-    expect(link).toHaveAttribute(
-      "href",
-      "https://www.linkedin.com/in/ahmad-anwer-099a431b3/",
-    );
+    expect(link).toHaveAttribute("href", "https://www.linkedin.com/in/asad-hamid/");
     expect(link).toHaveAttribute("target", "_blank");
     expect(link).toHaveAttribute("rel", "noopener noreferrer");
   });
 
-  it("uses the verified WhatsApp number in the final CTA", () => {
+  it("repeats phone and email with equal footer treatment", () => {
     const { container } = render(<Contact />);
+    const footer = container.querySelector(".contact__footer");
 
-    expect(screen.getByRole("link", { name: /message ahmad on whatsapp/i })).toHaveAttribute(
-      "href",
-      expect.stringContaining("wa.me/923438449566"),
-    );
-    expect(container.querySelector(".contact__whatsapp-icon")).toBeInTheDocument();
-    expect(container.querySelector(".contact__whatsapp-text")).toHaveTextContent(
-      "Message Ahmad on WhatsApp",
-    );
-    expect(container.querySelector(".contact__whatsapp-arrow")).toBeInTheDocument();
+    expect(footer).not.toBeNull();
+    expect(within(footer as HTMLElement).getByText("Asad Hamid")).toBeInTheDocument();
+    const footerChannels = within(footer as HTMLElement).getByTestId("footer-contact-channels");
+    const links = within(footerChannels).getAllByRole("link");
+    expect(links).toHaveLength(2);
+    expect(links[0]).toHaveTextContent("+92 334 4029197");
+    expect(links[1]).toHaveTextContent("asadhamid3@gmail.com");
+    expect(links[0]).toHaveClass("contact__footer-channel");
+    expect(links[1]).toHaveClass("contact__footer-channel");
+  });
+
+  it("uses parallel contextual cursor modes without hiding link meaning", () => {
+    render(<Contact />);
+
+    expect(
+      screen.getByRole("link", { name: "Contact Asad on WhatsApp at +92 334 4029197" }),
+    ).toHaveAttribute("data-cursor-mode", "message");
+    expect(
+      screen.getByRole("link", { name: "Email Asad at asadhamid3@gmail.com" }),
+    ).toHaveAttribute("data-cursor-mode", "email");
   });
 });

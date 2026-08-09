@@ -4,7 +4,8 @@ import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { siteContent } from "@/lib/content";
 import { buildWhatsAppUrl } from "@/lib/utils";
-import { ArrowUpRightIcon, WhatsAppIcon } from "@/components/icons";
+import { ArrowUpRightIcon } from "@/components/icons";
+import { Magnetic } from "@/components/motion/magnetic";
 
 const navigation = [
   { label: "Work", href: "#work" },
@@ -28,8 +29,8 @@ export function SiteHeader() {
   return (
     <header className="site-header">
       <div className="site-header__inner">
-        <a className="wordmark" href="#home" aria-label="Ahmad Anwer home" onClick={() => setOpen(false)}>
-          <span className="wordmark__mark">AA</span>
+        <a className="wordmark" href="#home" aria-label="Asad Hamid home" onClick={() => setOpen(false)}>
+          <span className="wordmark__mark">AH</span>
           <span>{siteContent.identity.name}</span>
         </a>
 
@@ -41,16 +42,24 @@ export function SiteHeader() {
           ))}
         </nav>
 
-        <a
-          className="button button--compact button--dark site-header__cta"
-          href={whatsappUrl}
-          target="_blank"
-          rel="noreferrer"
-          data-cursor-label="Say hello"
-        >
-          <WhatsAppIcon />
-          WhatsApp
-        </a>
+        <div className="site-header__contacts" role="group" aria-label="Contact Asad">
+          <a
+            className="button button--compact button--dark site-header__contact"
+            href={whatsappUrl}
+            target="_blank"
+            rel="noreferrer"
+            data-cursor-mode="message"
+          >
+            <Magnetic>WhatsApp</Magnetic>
+          </a>
+          <a
+            className="button button--compact button--dark site-header__contact"
+            href={`mailto:${siteContent.contact.email}`}
+            data-cursor-mode="email"
+          >
+            <Magnetic>Email</Magnetic>
+          </a>
+        </div>
 
         <button
           className={open ? "menu-toggle menu-toggle--open" : "menu-toggle"}
@@ -91,15 +100,26 @@ export function SiteHeader() {
                 </motion.a>
               ))}
             </nav>
-            <a
-              className="button button--blue mobile-menu__cta"
-              href={whatsappUrl}
-              target="_blank"
-              rel="noreferrer"
-            >
-              Message Ahmad on WhatsApp
-              <ArrowUpRightIcon />
-            </a>
+            <div className="mobile-menu__contacts">
+              <a
+                className="button button--brand mobile-menu__cta"
+                href={whatsappUrl}
+                target="_blank"
+                rel="noreferrer"
+                data-cursor-mode="message"
+              >
+                WhatsApp Asad
+                <ArrowUpRightIcon />
+              </a>
+              <a
+                className="button button--brand mobile-menu__cta"
+                href={`mailto:${siteContent.contact.email}`}
+                data-cursor-mode="email"
+              >
+                Email Asad
+                <ArrowUpRightIcon />
+              </a>
+            </div>
           </motion.div>
         ) : null}
       </AnimatePresence>

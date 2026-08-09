@@ -1,25 +1,50 @@
+"use client";
+
+import { useRef } from "react";
 import { siteContent } from "@/lib/content";
-import { Reveal } from "@/components/reveal";
+import { useSectionChoreography } from "@/hooks/use-section-choreography";
 
 export function Process() {
-  return (
-    <section className="process section">
-      <div className="container">
-        <Reveal className="process__intro">
-          <span className="section-kicker">The working rhythm</span>
-          <h2>Clear enough for the team.<br />Detailed enough for the build.</h2>
-        </Reveal>
+  const rootRef = useRef<HTMLElement>(null);
+  useSectionChoreography(rootRef, "process");
 
-        <div className="process__steps">
-          {siteContent.process.map((step, index) => (
-            <Reveal className="process-step" delay={index * 0.06} key={step.number}>
-              <span>{step.number}</span>
-              <div>
-                <h3>{step.title}</h3>
-                <p>{step.description}</p>
-              </div>
-            </Reveal>
-          ))}
+  return (
+    <section ref={rootRef} className="process section">
+      <div className="container">
+        <div className="process__intro">
+          <span className="section-kicker process__eyebrow">
+            The working rhythm
+          </span>
+          <h2 id="process-title" className="process__headline">
+            <span className="process__headline-line">
+              Clear enough for the <span className="process__accent">team.</span>
+            </span>
+            {" "}
+            <span className="process__headline-line">
+              Detailed enough for the <span className="process__accent">build.</span>
+            </span>
+          </h2>
+        </div>
+
+        <div className="process-stages">
+          <ol
+            className="process-stages__list"
+            aria-label="Development process"
+          >
+            {siteContent.process.map((step) => (
+              <li className="process-stage" key={step.number}>
+                <span className="process-stage__number" aria-hidden="true">
+                  {step.number}
+                </span>
+                <div className="process-stage__copy">
+                  <h3 className="process-stage__title">{step.title}</h3>
+                  <p className="process-stage__description">
+                    {step.description}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ol>
         </div>
       </div>
     </section>

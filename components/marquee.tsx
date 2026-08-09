@@ -1,6 +1,8 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { useRef } from "react";
+import { useMotionContext } from "@/components/motion/motion-provider";
+import { useMarqueeMotion } from "@/hooks/use-marquee-motion";
 import { cn } from "@/lib/utils";
 
 type MarqueeProps = {
@@ -11,15 +13,16 @@ type MarqueeProps = {
 };
 
 export function Marquee({ items, className, speed = 28, reverse = false }: MarqueeProps) {
-  const reduceMotion = useReducedMotion();
-  const content = [...items, ...items];
+  const trackRef = useRef<HTMLDivElement>(null);
+  const { reducedMotion } = useMotionContext();
+  useMarqueeMotion(trackRef, speed, reverse);
+  const content = reducedMotion ? items : [...items, ...items];
 
   return (
     <div className={cn("marquee", className)} aria-label={items.join(", ")}>
-      <motion.div
+      <div
+        ref={trackRef}
         className="marquee__track"
-        animate={reduceMotion ? undefined : { x: reverse ? ["-50%", "0%"] : ["0%", "-50%"] }}
-        transition={reduceMotion ? undefined : { duration: speed, ease: "linear", repeat: Infinity }}
       >
         {content.map((item, index) => (
           <span className="marquee__item" key={`${item}-${index}`} aria-hidden={index >= items.length}>
@@ -27,7 +30,7 @@ export function Marquee({ items, className, speed = 28, reverse = false }: Marqu
             {item}
           </span>
         ))}
-      </motion.div>
+      </div>
     </div>
   );
 }

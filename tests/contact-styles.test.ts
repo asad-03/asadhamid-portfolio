@@ -10,34 +10,38 @@ function rule(selector: string): string {
   return match?.[1] ?? "";
 }
 
-describe("final WhatsApp CTA spacing", () => {
-  it("keeps stable inline padding and a three-column layout", () => {
-    const link = rule(".contact__whatsapp");
-    expect(link).toContain("display: grid");
-    expect(link).toContain("grid-template-columns: auto minmax(0, 1fr) auto");
-    expect(link).toContain("padding: 1.75rem 2rem");
-    expect(rule(".contact__whatsapp:hover")).not.toMatch(/padding|margin/);
+describe("paired contact hierarchy", () => {
+  it("gives WhatsApp and email the same editorial channel structure", () => {
+    expect(rule(".contact__channels")).toContain(
+      "grid-template-columns: repeat(2, minmax(0, 1fr))",
+    );
+    const channel = rule(".contact__channel");
+    expect(channel).toContain("display: grid");
+    expect(channel).toContain("border-top: 1px solid var(--line-light)");
+    expect(channel).toContain("border-bottom: 1px solid var(--line-light)");
   });
 
-  it("anchors the icon while moving only text and arrow on hover", () => {
-    const icon = rule(".contact__whatsapp-icon");
-    expect(icon).toContain("width: 3.5rem");
-    expect(icon).toContain("height: 3.5rem");
-    expect(icon).toContain("transform: none");
-    expect(rule(".contact__whatsapp:hover .contact__whatsapp-text")).toContain(
-      "transform: translateX(0.5rem)",
+  it("uses display typography for both contact values and UI typography for labels", () => {
+    expect(rule(".contact__channel-value")).toContain(
+      "font-family: var(--font-heading), sans-serif",
     );
-    expect(rule(".contact__whatsapp:hover .contact__whatsapp-arrow")).toContain(
-      "transform: translate(0.375rem, -0.375rem)",
+    expect(css).toMatch(
+      /\.contact__channel-label,\s*\.contact__channel-action\s*\{[^}]*font-family:\s*var\(--font-ui\), sans-serif;/s,
     );
   });
 
-  it("uses deliberate compact mobile spacing", () => {
+  it("keeps both channels comfortably tappable in one mobile column", () => {
     expect(css).toMatch(
-      /@media \(max-width: 560px\)[\s\S]*?\.contact__whatsapp\s*\{[^}]*column-gap:\s*0\.875rem;[^}]*padding:\s*1\.375rem 1\.125rem;/,
+      /@media \(max-width: 560px\)[\s\S]*?\.contact__channels\s*\{[^}]*grid-template-columns:\s*1fr;/,
     );
     expect(css).toMatch(
-      /@media \(max-width: 560px\)[\s\S]*?\.contact__whatsapp-icon\s*\{[^}]*width:\s*2\.75rem;[^}]*height:\s*2\.75rem;/,
+      /@media \(max-width: 560px\)[\s\S]*?\.contact__channel\s*\{[^}]*min-height:\s*8rem;/,
     );
+  });
+
+  it("gives footer phone and email one shared emphasis class", () => {
+    const footerChannel = rule(".contact__footer-channel");
+    expect(footerChannel).toContain("color: var(--cream)");
+    expect(footerChannel).toContain("font-weight: 650");
   });
 });

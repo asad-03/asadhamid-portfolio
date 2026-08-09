@@ -49,10 +49,10 @@ describe("hero layout contract", () => {
   it("keeps platform badges shadow-free", () => {
     const badge = css.match(/\.platform-tag\s*\{([^}]+)\}/)?.[1] ?? "";
     expect(badge).toContain("box-shadow: none");
-    expect(badge).toContain("background: var(--white)");
+    expect(badge).toContain("background: var(--cream)");
   });
 
-  it.each(["shopify", "wordpress"])("ships the %s brand mark locally", (brand) => {
+  it.each(["shopify", "wordpress", "webflow"])("ships the %s brand mark locally", (brand) => {
     expect(existsSync(join(projectRoot, `public/icons/brands/${brand}.svg`))).toBe(true);
   });
 });

@@ -38,10 +38,10 @@ export type ProcessStep = {
   description: string;
 };
 
-export type TestimonialVideo = {
+export type TestimonialReview = {
   id: string;
-  video: string;
-  label: string;
+  quote: string;
+  client: string;
 };
 
 export type Stat = {
@@ -51,22 +51,22 @@ export type Stat = {
 
 export const siteContent = {
   identity: {
-    name: "Ahmad Anwer",
+    name: "Asad Hamid",
     role: "Shopify & WordPress Developer",
     location: "Available worldwide",
     availability: "Available for selected projects",
     headline: ["I build storefronts", "that move businesses", "forward."],
     intro:
       "Custom Shopify and WordPress development for brands, businesses, and agencies that care about speed, detail, and measurable growth.",
-    portrait: "/images/ahmad-portrait.png",
+    portrait: "/asad-potrait.png",
     aboutImage: "/images/ahmad-about.jpg",
   },
   contact: {
-    whatsappPhone: "923438449566",
-    whatsappMessage:
-      "Hi Ahmad, I saw your portfolio and would like to discuss a Shopify or WordPress project.",
-    email: "ahmadanwer68@gmail.com",
-    linkedin: "https://www.linkedin.com/in/ahmad-anwer-099a431b3/",
+    phoneDisplay: "+92 334 4029197",
+    whatsappPhone: "923344029197",
+    whatsappMessage: "Hi Asad, I’d like to discuss a project with you.",
+    email: "asadhamid3@gmail.com",
+    linkedin: "https://www.linkedin.com/in/asad-hamid/",
   },
   technologies: [
     "Shopify",
@@ -188,6 +188,13 @@ export const siteContent = {
     },
     {
       number: "03",
+      title: "Webflow Development",
+      description:
+        "High-end Webflow builds with responsive layouts, custom interactions, smooth animations, and clean CMS structures for brands that want a polished, modern web experience.",
+      capabilities: ["Webflow", "CMS", "GSAP", "Interactions", "Responsive builds"],
+    },
+    {
+      number: "04",
       title: "Agency Development Support",
       description:
         "Reliable white-label implementation for agencies that need pixel-accurate builds, clear communication, and dependable delivery.",
@@ -216,33 +223,40 @@ export const siteContent = {
       description: "A clean handoff, practical documentation, and help after launch when the business changes.",
     },
   ] satisfies ProcessStep[],
+  // Temporary draft testimonial copy and client names.
+  // Replace with verified client reviews before launch.
   testimonials: [
     {
       id: "client-01",
-      video: "/testimonials/client-01.mp4",
-      label: "Client testimonial video 1",
+      quote:
+        "Asad took our Shopify design and turned it into a fast, polished storefront without losing the details that mattered. The build was clean, responsive, and easy for our team to manage after launch.",
+      client: "Ethan Miller",
     },
     {
       id: "client-02",
-      video: "/testimonials/client-02.mp4",
-      label: "Client testimonial video 2",
+      quote:
+        "We worked with Asad across landing pages, conversion improvements, and campaign updates. He understood both the development side and what the marketing team actually needed.",
+      client: "Olivia Carter",
     },
     {
       id: "client-03",
-      video: "/testimonials/client-03.mp4",
-      label: "Client testimonial video 3",
+      quote:
+        "Our WordPress site needed to do more than look good — it needed to generate leads. Asad improved the user journey, form experience, mobile layout, and overall reliability of the site.",
+      client: "Daniel Brooks",
     },
     {
       id: "client-04",
-      video: "/testimonials/client-04.mp4",
-      label: "Client testimonial video 4",
+      quote:
+        "The Webflow build came out polished and responsive, with animations that feel smooth and intentional. The interactions added personality without making the site feel heavy or difficult to use.",
+      client: "Sophia Bennett",
     },
     {
       id: "client-05",
-      video: "/testimonials/client-05.mp4",
-      label: "Client testimonial video 5",
+      quote:
+        "What stood out most was how easy Asad was to work with. Changes were handled quickly, communication stayed clear, and we always knew what was happening with the project.",
+      client: "Michael Reynolds",
     },
-  ] satisfies TestimonialVideo[],
+  ] satisfies TestimonialReview[],
   stats: [
     { value: "100+", label: "Projects supported" },
     { value: "5+", label: "Years building" },
@@ -250,8 +264,9 @@ export const siteContent = {
     { value: "1:1", label: "Direct collaboration" },
   ] satisfies Stat[],
   about: {
-    statement:
-      "The best development work feels invisible: the site is fast, the team can manage it, and the customer always knows what to do next.",
+    headline: "The best development work feels invisible.",
+    supporting:
+      "The site is fast, the team can manage it, and the customer always knows what to do next.",
     body:
       "I work directly with founders, internal teams, and agencies to turn designs and business requirements into reliable Shopify and WordPress experiences. My approach is practical, detail-oriented, and focused on what happens after launch—not only how the first screen looks.",
   },

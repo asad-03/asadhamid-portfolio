@@ -11,7 +11,7 @@ type MediaFallbackProps = {
   className?: string;
   imageClassName?: string;
   sizes: string;
-  priority?: boolean;
+  preload?: boolean;
 };
 
 export function MediaFallback({
@@ -21,7 +21,7 @@ export function MediaFallback({
   className,
   imageClassName,
   sizes,
-  priority = false,
+  preload = false,
 }: MediaFallbackProps) {
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
   const resolvedSrc = failedSrc === src ? fallbackSrc : src;
@@ -33,7 +33,7 @@ export function MediaFallback({
         alt={alt}
         fill
         sizes={sizes}
-        priority={priority}
+        preload={preload}
         className={cn("media-fallback__image", imageClassName)}
         onError={() => {
           if (resolvedSrc !== fallbackSrc) setFailedSrc(src);

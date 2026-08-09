@@ -1,44 +1,77 @@
+"use client";
+
+import { useRef } from "react";
 import { siteContent } from "@/lib/content";
 import { buildWhatsAppUrl } from "@/lib/utils";
-import { ArrowUpRightIcon, WhatsAppIcon } from "@/components/icons";
+import { ArrowUpRightIcon } from "@/components/icons";
+import { KineticText } from "@/components/motion/kinetic-text";
+import { Magnetic } from "@/components/motion/magnetic";
 import { Reveal } from "@/components/reveal";
+import { useSectionChoreography } from "@/hooks/use-section-choreography";
 
 export function Contact() {
+  const rootRef = useRef<HTMLElement>(null);
+  useSectionChoreography(rootRef, "contact");
   const whatsappUrl = buildWhatsAppUrl(
     siteContent.contact.whatsappPhone,
     siteContent.contact.whatsappMessage,
   );
 
   return (
-    <footer className="contact section">
+    <footer ref={rootRef} className="contact section">
       <div className="container">
         <Reveal className="contact__topline">
           <span className="section-kicker">Have something in mind?</span>
           <span>{siteContent.identity.availability}</span>
         </Reveal>
 
-        <Reveal className="contact__headline" delay={0.06}>
-          <h2>Let’s build a site<br />your business can grow into.</h2>
-        </Reveal>
+        <div className="contact__headline">
+          <KineticText
+            as="h2"
+            text="Let’s work together."
+            lines={["Let’s work", "together."]}
+          />
+        </div>
 
-        <Reveal className="contact__actions" delay={0.12}>
-          <a
-            className="contact__whatsapp"
-            href={whatsappUrl}
-            target="_blank"
-            rel="noreferrer"
-            data-cursor-label="Open WhatsApp"
-          >
-            <span className="contact__whatsapp-icon">
-              <WhatsAppIcon />
-            </span>
-            <span className="contact__whatsapp-text">
-              Message Ahmad on WhatsApp
-            </span>
-            <span className="contact__whatsapp-arrow">
-              <ArrowUpRightIcon />
-            </span>
-          </a>
+        <Reveal className="contact__actions">
+          <div className="contact__channels">
+            <a
+              className="contact__channel"
+              href={whatsappUrl}
+              target="_blank"
+              rel="noreferrer"
+              data-cursor-mode="message"
+              aria-label={`Contact Asad on WhatsApp at ${siteContent.contact.phoneDisplay}`}
+            >
+              <Magnetic className="contact__channel-visual">
+                <span className="contact__channel-label">Phone / WhatsApp</span>
+                <span className="contact__channel-value">
+                  {siteContent.contact.phoneDisplay}
+                </span>
+                <span className="contact__channel-action">
+                  WhatsApp / Call
+                  <ArrowUpRightIcon />
+                </span>
+              </Magnetic>
+            </a>
+            <a
+              className="contact__channel"
+              href={`mailto:${siteContent.contact.email}`}
+              data-cursor-mode="email"
+              aria-label={`Email Asad at ${siteContent.contact.email}`}
+            >
+              <Magnetic className="contact__channel-visual">
+                <span className="contact__channel-label">Email</span>
+                <span className="contact__channel-value">
+                  {siteContent.contact.email}
+                </span>
+                <span className="contact__channel-action">
+                  Email
+                  <ArrowUpRightIcon />
+                </span>
+              </Magnetic>
+            </a>
+          </div>
         </Reveal>
 
         <div className="contact__footer">
@@ -46,8 +79,30 @@ export function Contact() {
             <strong>{siteContent.identity.name}</strong>
             <span>{siteContent.identity.role}</span>
           </div>
-          <div className="contact__links">
-            <a href={`mailto:${siteContent.contact.email}`}>{siteContent.contact.email}</a>
+          <div
+            className="contact__footer-channels"
+            data-testid="footer-contact-channels"
+          >
+            <a
+              className="contact__footer-channel"
+              href={whatsappUrl}
+              target="_blank"
+              rel="noreferrer"
+              data-cursor-mode="message"
+              aria-label={`WhatsApp Asad at ${siteContent.contact.phoneDisplay}`}
+            >
+              {siteContent.contact.phoneDisplay}
+            </a>
+            <a
+              className="contact__footer-channel"
+              href={`mailto:${siteContent.contact.email}`}
+              data-cursor-mode="email"
+              aria-label={`Asad email address ${siteContent.contact.email}`}
+            >
+              {siteContent.contact.email}
+            </a>
+          </div>
+          <div className="contact__support">
             <a
               href={siteContent.contact.linkedin}
               target="_blank"
@@ -55,8 +110,6 @@ export function Contact() {
             >
               LinkedIn
             </a>
-          </div>
-          <div className="contact__meta">
             <span>{siteContent.identity.location}</span>
             <span>© {new Date().getFullYear()}</span>
           </div>

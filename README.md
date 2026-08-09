@@ -1,4 +1,4 @@
-# Ahmad Anwer Portfolio
+# Asad Hamid Portfolio
 
 A light-mode, motion-led, single-page portfolio for a Shopify & WordPress developer. Built with Next.js App Router, React, TypeScript, Motion, and native CSS.
 
@@ -87,13 +87,14 @@ Recommended encoding: H.264 MP4, 1080 × 1350 or 1080 × 1440, AAC audio, web-op
 
 Missing video files fail safely and display a `Coming soon` state.
 
-## WhatsApp CTA
+## Contact CTAs
 
 Edit these values in `lib/content.ts`:
 
 ```ts
-whatsappPhone: "923438449566",
-whatsappMessage: "Hi Ahmad, ...",
+phoneDisplay: "+92 334 4029197",
+whatsappPhone: "923344029197",
+whatsappMessage: "Hi Asad, I’d like to discuss a project with you.",
 ```
 
 Use the full international number without a leading `+`.
@@ -102,9 +103,9 @@ Use the full international number without a leading `+`.
 
 Supplied and verified:
 
-- WhatsApp: `923438449566`
-- Email: `ahmadanwer68@gmail.com`
-- LinkedIn: `https://www.linkedin.com/in/ahmad-anwer-099a431b3/`
+- Phone / WhatsApp: `+92 334 4029197` (`923344029197` for WhatsApp URLs)
+- Email: `asadhamid3@gmail.com`
+- LinkedIn: `https://www.linkedin.com/in/asad-hamid/`
 
 The following items still require confirmation before launch:
 

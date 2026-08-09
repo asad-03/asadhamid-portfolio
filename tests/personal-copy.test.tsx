@@ -16,7 +16,7 @@ describe("personal portfolio voice", () => {
     );
   });
 
-  it("presents the About section in Ahmad's first-person voice", () => {
+  it("presents the About section in Asad's first-person voice", () => {
     const { container } = render(<About />);
 
     expect(screen.getByText("About me")).toBeInTheDocument();

@@ -3,6 +3,9 @@ import { Contact } from "@/components/contact";
 import { CustomCursor } from "@/components/custom-cursor";
 import { Hero } from "@/components/hero";
 import { Marquee } from "@/components/marquee";
+import { MotionProvider } from "@/components/motion/motion-provider";
+import { LayoutReadiness } from "@/components/motion/layout-readiness";
+import { PageLoader } from "@/components/motion/page-loader";
 import { Process } from "@/components/process";
 import { Projects } from "@/components/projects";
 import { Services } from "@/components/services";
@@ -12,7 +15,9 @@ import { siteContent } from "@/lib/content";
 
 export default function HomePage() {
   return (
-    <>
+    <MotionProvider>
+      <LayoutReadiness />
+      <PageLoader />
       <CustomCursor />
       <SiteHeader />
       <main>
@@ -25,6 +30,6 @@ export default function HomePage() {
         <About />
       </main>
       <Contact />
-    </>
+    </MotionProvider>
   );
 }

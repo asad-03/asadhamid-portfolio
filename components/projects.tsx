@@ -1,8 +1,7 @@
 "use client";
 
 import { FeaturedProject } from "@/components/projects/featured-project";
-import { ProjectCard } from "@/components/projects/project-card";
-import { Reveal } from "@/components/reveal";
+import { ProjectHorizontalRail } from "@/components/projects/project-horizontal-rail";
 import { siteContent } from "@/lib/content";
 
 export function Projects() {
@@ -13,7 +12,7 @@ export function Projects() {
   return (
     <section id="work" className="projects section">
       <div className="container">
-        <Reveal className="projects__intro section-heading section-heading--split">
+        <div className="projects__intro section-heading section-heading--split">
           <div>
             <span className="section-kicker">02 / Selected work</span>
             <h2>Selected projects.<br />Built for real businesses.</h2>
@@ -22,15 +21,11 @@ export function Projects() {
             A collection of Shopify and WordPress projects developed for brands,
             businesses, and agency partners.
           </p>
-        </Reveal>
+        </div>
 
         <div className="projects__grid">
           <FeaturedProject project={opening} index={0} position="opening" />
-          <div className="projects__pairs">
-            {paired.map((project, index) => (
-              <ProjectCard key={project.id} project={project} index={index + 1} />
-            ))}
-          </div>
+          <ProjectHorizontalRail projects={paired} />
           <FeaturedProject project={closing} index={5} position="closing" />
         </div>
       </div>

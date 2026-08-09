@@ -66,7 +66,7 @@ describe("Selected Work CSS", () => {
     expect(item).toContain("border: 1px solid var(--line)");
     expect(item).toContain("border-radius: 999px");
     expect(item).toContain("padding: 0.35rem 0.7rem");
-    expect(item).toContain("background: rgba(255, 255, 255, 0.42)");
+    expect(item).toContain("background: rgba(245, 240, 232, 0.42)");
     expect(item).toContain("font-weight: 600");
     expect(item).toContain("overflow-wrap: anywhere");
     expect(item).toContain("white-space: normal");
