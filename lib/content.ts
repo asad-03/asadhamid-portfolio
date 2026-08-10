@@ -1,8 +1,4 @@
-export type ProjectPlatform =
-  | "Shopify"
-  | "WordPress"
-  | "WooCommerce"
-  | "Agency Support";
+export type ProjectPlatform = "Shopify" | "WordPress" | "WooCommerce" | "Agency Support";
 
 export type ProjectLinkType = "internal" | "external";
 
@@ -25,11 +21,17 @@ export type Project = {
   result?: ProjectResult;
 };
 
+export type AgencyPillar = {
+  number: string;
+  title: string;
+  description: string;
+};
+
 export type Service = {
   number: string;
   title: string;
   description: string;
-  capabilities: string[];
+  capabilities: readonly string[];
 };
 
 export type ProcessStep = {
@@ -52,15 +54,16 @@ export type Stat = {
 export const siteContent = {
   identity: {
     name: "Asad Hamid",
-    role: "Shopify & WordPress Developer",
+    role: "Shopify · WordPress · Webflow Developer",
     location: "Available worldwide",
-    availability: "Available for selected projects",
-    headline: ["I build storefronts", "that move businesses", "forward."],
-    intro:
-      "Custom Shopify and WordPress development for brands, businesses, and agencies that care about speed, detail, and measurable growth.",
     portrait: "/asad-potrait.png",
-    aboutImage: "/images/ahmad-about.jpg",
   },
+  navigation: [
+    { label: "Work", href: "#work" },
+    { label: "Services", href: "#services" },
+    { label: "About", href: "#about" },
+    { label: "Testimonials", href: "#testimonials" },
+  ],
   contact: {
     phoneDisplay: "+92 334 4029197",
     whatsappPhone: "923344029197",
@@ -68,31 +71,45 @@ export const siteContent = {
     email: "asadhamid3@gmail.com",
     linkedin: "https://www.linkedin.com/in/asad-hamid/",
   },
+  hero: {
+    eyebrow: "DEVELOPMENT PARTNER FOR AGENCIES — SHOPIFY · WORDPRESS · WEBFLOW",
+    headline: ["You keep the client.", "I build the site."],
+    intro:
+      "White-label Shopify, WordPress, and Webflow development for agencies and brands that need accurate builds, dependable delivery, and a partner who stays invisible to the end client.",
+    ctas: {
+      whatsapp: "WhatsApp Asad",
+      email: "Email Asad",
+      work: "View selected work",
+    },
+    availability: "Open to agency partnerships and a few select direct projects.",
+    scrollCue: "Scroll",
+  },
   technologies: [
     "Shopify",
     "Shopify Plus",
     "Liquid",
     "WordPress",
     "WooCommerce",
-    "PHP",
-    "JavaScript",
-    "Custom Themes",
-    "Performance",
+    "Webflow",
+    "Figma to Code",
     "CRO",
-    "Agency Support",
+    "Performance",
+    "White-Label Delivery",
   ],
+  projectsIntro: {
+    eyebrow: "02 / SELECTED WORK",
+    heading: "Work we've shipped as a studio. For real businesses.",
+    intro:
+      "A selection of Shopify, WordPress, and Webflow projects my partner and I have delivered — for our own clients and as the build team behind agency partners.",
+  },
   projects: [
     {
       id: "isaak",
       title: "ISAAK",
       platform: "Shopify",
-      scope: [
-        "Shopify Theme Development",
-        "Conversion Rate Optimisation",
-        "Responsive Development",
-      ],
+      scope: ["Shopify Theme", "CRO", "Responsive Build"],
       summary:
-        "A conversion-focused Shopify storefront for an Australian furniture brand, designed to make a large catalogue of bedroom and living products easier to explore and shop.",
+        "A conversion-first Shopify storefront for an Australian furniture brand, built to make a deep catalogue of bedroom and living products easy to browse, compare, and buy.",
       image: "/projects/project-01.webp",
       href: "https://isaak.com.au/",
       linkType: "external",
@@ -102,9 +119,9 @@ export const siteContent = {
       id: "amanda-jean-nyc",
       title: "Amanda Jean NYC",
       platform: "Shopify",
-      scope: ["Shopify Theme Development", "Email Marketing", "E-commerce UX"],
+      scope: ["Shopify Theme", "Email Marketing", "E-commerce UX"],
       summary:
-        "A fashion-focused Shopify storefront supporting product discovery, campaign-led merchandising, and a cohesive customer journey across the website and email channel.",
+        "A fashion storefront on Shopify built around product discovery and campaign-led merchandising, with a consistent journey stitched across the site and email.",
       image: "/projects/project-02.webp",
       href: "https://amandajeannyc.com/",
       linkType: "external",
@@ -114,13 +131,9 @@ export const siteContent = {
       id: "increlex",
       title: "INCRELEX",
       platform: "WordPress",
-      scope: [
-        "WordPress Development",
-        "Elementor Development",
-        "Responsive Implementation",
-      ],
+      scope: ["WordPress", "Elementor", "Responsive Build"],
       summary:
-        "A responsive healthcare information website built in WordPress and Elementor, with a structured content experience for patients, caregivers, and healthcare audiences.",
+        "A responsive healthcare information site in WordPress and Elementor, structured so patients, caregivers, and clinical audiences each find what they need quickly.",
       image: "/projects/project-03.webp",
       href: "https://increlex.com/",
       linkType: "external",
@@ -130,13 +143,9 @@ export const siteContent = {
       id: "otto-tiles",
       title: "Otto Tiles & Design",
       platform: "Shopify",
-      scope: [
-        "Shopify Theme Development",
-        "Custom Shopify App",
-        "Conversion Rate Optimisation",
-      ],
+      scope: ["Shopify Theme", "Custom App", "CRO"],
       summary:
-        "A design-led Shopify commerce experience for a specialist tile brand, combining custom storefront development, tailored app functionality, and conversion-focused user journeys.",
+        "A design-led Shopify build for a specialist tile brand, pairing a custom storefront with tailored app functionality and purchase journeys tuned for conversion.",
       image: "/projects/project-04.webp",
       href: "https://ottotiles.com/",
       linkType: "external",
@@ -146,13 +155,9 @@ export const siteContent = {
       id: "aldan-american",
       title: "Aldan American",
       platform: "WooCommerce",
-      scope: [
-        "Custom WordPress Development",
-        "WooCommerce Development",
-        "Responsive E-commerce",
-      ],
+      scope: ["WordPress", "WooCommerce", "Responsive E-commerce"],
       summary:
-        "A custom WordPress and WooCommerce storefront for an automotive suspension manufacturer, presenting technical products through a structured and responsive buying experience.",
+        "A custom WordPress + WooCommerce store for an automotive suspension manufacturer, presenting technical, spec-heavy products through a clear, responsive buying flow.",
       image: "/projects/project-05.webp",
       href: "https://aldanamerican.com/",
       linkType: "external",
@@ -162,69 +167,117 @@ export const siteContent = {
       id: "priority1",
       title: "Priority1",
       platform: "WordPress",
-      scope: ["Custom WordPress Development", "Feathery Forms", "HubSpot Integration"],
+      scope: ["WordPress", "Feathery Forms", "HubSpot"],
       summary:
-        "A custom WordPress experience for a freight and logistics company, supported by Feathery form journeys and HubSpot integration for structured lead capture.",
+        "A custom WordPress site for a freight and logistics company, wired with Feathery form journeys and HubSpot so lead capture is structured and sales-ready.",
       image: "/projects/project-06.webp",
       href: "https://www.priority1.com/",
       linkType: "external",
       accent: "#ffc36e",
     },
   ] satisfies Project[],
+  agencies: {
+    eyebrow: "HOW I WORK WITH AGENCIES",
+    heading: "Your build team, under your brand.",
+    intro:
+      "Agencies bring me in to deliver the development while they own the client relationship. I stay in the background, match your process, and ship work your client assumes came from your own team.",
+    pillars: [
+      {
+        number: "01",
+        title: "Invisible & white-label",
+        description:
+          "I work under your brand, on your tools, with no trace back to me. Your client only ever sees you.",
+      },
+      {
+        number: "02",
+        title: "Pixel-accurate from Figma",
+        description:
+          "Designs get built the way they were drawn — spacing, states, and interactions included, not approximated.",
+      },
+      {
+        number: "03",
+        title: "Clear, low-maintenance comms",
+        description:
+          "Async updates, honest timelines, and no chasing. You always know where the build stands.",
+      },
+      {
+        number: "04",
+        title: "Retainers & overflow",
+        description:
+          "Ongoing capacity for the months you're slammed, so you can say yes to work without hiring ahead of it.",
+      },
+    ] satisfies AgencyPillar[],
+  },
+  servicesIntro: {
+    eyebrow: "WHAT I BUILD",
+    heading: "The right build fits the business — not whichever theme loaded first.",
+    intro:
+      "Every implementation should suit the business, the team who'll run it, and the customer using it. The platform serves that, never the other way around.",
+  },
   services: [
     {
       number: "01",
-      title: "Shopify Development",
+      title: "Agency Development Support (White-Label)",
       description:
-        "Custom themes, section systems, product experiences, app integrations, speed improvements, and ongoing storefront support.",
-      capabilities: ["Liquid", "Shopify Plus", "Theme 2.0", "CRO", "App integrations"],
+        "Dependable behind-the-scenes delivery for agencies: pixel-accurate builds, clean handoffs, retainers, and overflow capacity when your pipeline outruns your team.",
+      capabilities: ["Figma to Code", "QA", "Retainers", "Overflow", "Documentation"],
     },
     {
       number: "02",
-      title: "WordPress & WooCommerce",
+      title: "Shopify Development",
       description:
-        "Purpose-built WordPress experiences with clean CMS architecture, custom fields, WooCommerce, and performance-first front ends.",
-      capabilities: ["Custom themes", "ACF", "WooCommerce", "PHP", "Performance"],
+        "Custom themes, section systems, product experiences, app integrations, speed work, and ongoing storefront support.",
+      capabilities: ["Liquid", "Shopify Plus", "Theme 2.0", "CRO", "App integrations"],
     },
     {
       number: "03",
-      title: "Webflow Development",
+      title: "WordPress & WooCommerce",
       description:
-        "High-end Webflow builds with responsive layouts, custom interactions, smooth animations, and clean CMS structures for brands that want a polished, modern web experience.",
-      capabilities: ["Webflow", "CMS", "GSAP", "Interactions", "Responsive builds"],
+        "Purpose-built WordPress with tidy CMS architecture, custom fields, WooCommerce, and performance-first front ends.",
+      capabilities: ["Custom themes", "ACF", "WooCommerce", "PHP", "Performance"],
     },
     {
       number: "04",
-      title: "Agency Development Support",
+      title: "Webflow Development",
       description:
-        "Reliable white-label implementation for agencies that need pixel-accurate builds, clear communication, and dependable delivery.",
-      capabilities: ["Figma to code", "QA", "Retainers", "Overflow support", "Documentation"],
+        "Polished Webflow builds with responsive layouts, smooth GSAP interactions, and clean CMS structures for brands that want a modern, animated feel.",
+      capabilities: ["Webflow", "CMS", "GSAP", "Interactions", "Responsive"],
     },
   ] satisfies Service[],
+  processIntro: {
+    eyebrow: "THE WORKING RHYTHM",
+    heading: "Plain enough to brief a team. Precise enough to build from.",
+  },
   process: [
     {
       number: "01",
       title: "Understand",
-      description: "Goals, audience, constraints, content, and the real business problem behind the request.",
+      description:
+        "The goals, the audience, the constraints, and the business problem hiding behind the ticket.",
     },
     {
       number: "02",
       title: "Build",
-      description: "A maintainable implementation using the platform properly instead of fighting it.",
+      description:
+        "A maintainable implementation that works with the platform instead of forcing it.",
     },
     {
       number: "03",
       title: "Refine",
-      description: "Responsive QA, performance checks, interaction polish, and content-level details.",
+      description:
+        "Responsive QA, performance passes, and the interaction details that make it feel finished.",
     },
     {
       number: "04",
       title: "Support",
-      description: "A clean handoff, practical documentation, and help after launch when the business changes.",
+      description:
+        "A clean handoff, real documentation, and help after launch as the business shifts.",
     },
   ] satisfies ProcessStep[],
-  // Temporary draft testimonial copy and client names.
-  // Replace with verified client reviews before launch.
+  testimonialsIntro: {
+    eyebrow: "CLIENT & PARTNER FEEDBACK",
+    heading: "Clients and agency partners. In their words.",
+  },
   testimonials: [
     {
       id: "client-01",
@@ -257,17 +310,36 @@ export const siteContent = {
       client: "Michael Reynolds",
     },
   ] satisfies TestimonialReview[],
-  stats: [
-    { value: "100+", label: "Projects supported" },
-    { value: "5+", label: "Years building" },
-    { value: "3", label: "Client types served" },
-    { value: "1:1", label: "Direct collaboration" },
-  ] satisfies Stat[],
   about: {
-    headline: "The best development work feels invisible.",
-    supporting:
-      "The site is fast, the team can manage it, and the customer always knows what to do next.",
+    eyebrow: "ABOUT",
+    primary:
+      "Good development gets out of the way — the site is quick, the team can run it, and the customer never has to guess what's next.",
     body:
-      "I work directly with founders, internal teams, and agencies to turn designs and business requirements into reliable Shopify and WordPress experiences. My approach is practical, detail-oriented, and focused on what happens after launch—not only how the first screen looks.",
+      "I build alongside a partner as a small, hands-on studio. We work directly with founders, in-house teams, and agencies, turning designs and requirements into Shopify, WordPress, and Webflow sites that hold up after launch. The work is practical and detail-led, and we care as much about month three as we do about launch day.",
+    signal: "Direct collaboration · No handoffs",
+  },
+  stats: [
+    { value: "100+", label: "projects" },
+    { value: "5+", label: "years" },
+    { value: "3", label: "client types" },
+    { value: "1:1", label: "direct collaboration" },
+  ] satisfies Stat[],
+  contactCta: {
+    label: "Open to agency partnerships & select projects",
+    heading: "Let's build something your clients will thank you for.",
+    phoneLabel: "WhatsApp / Call",
+    emailLabel: "Email",
+  },
+  footer: {
+    identity: "Asad Hamid — Shopify · WordPress · Webflow Developer",
+    location: "Available worldwide",
+    copyright: "© 2026",
+  },
+  metadata: {
+    title: "Asad Hamid — Shopify · WordPress · Webflow Developer",
+    description:
+      "White-label Shopify, WordPress, and Webflow development for agencies and brands that need accurate builds and dependable delivery.",
+    url: "https://asadhamid.co",
+    siteName: "Asad Hamid",
   },
 } as const;

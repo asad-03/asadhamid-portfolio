@@ -30,7 +30,7 @@ describe("Asad live identity", () => {
     expect(screen.getByRole("link", { name: "Asad Hamid home" })).toHaveTextContent(
       "AHAsad Hamid",
     );
-    expect(screen.getByText("Asad Hamid", { selector: ".contact__footer strong" }))
+    expect(screen.getByText("Asad Hamid — Shopify · WordPress · Webflow Developer", { selector: ".contact__footer strong" }))
       .toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Contact Asad on WhatsApp/i }))
       .toBeInTheDocument();
@@ -43,7 +43,7 @@ describe("Asad live identity", () => {
     render(<Hero />);
 
     expect(
-      screen.getByAltText("Asad Hamid, Shopify and WordPress developer"),
+      screen.getByAltText("Asad Hamid, Shopify, WordPress, and Webflow developer"),
     ).toBeInTheDocument();
   });
 

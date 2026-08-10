@@ -19,10 +19,10 @@ describe("Services", () => {
 
     expect(rows).toHaveLength(4);
     expect(rows.map((row) => within(row).getByRole("heading", { level: 3 }).textContent)).toEqual([
+      "Agency Development Support (White-Label)",
       "Shopify Development",
       "WordPress & WooCommerce",
       "Webflow Development",
-      "Agency Development Support",
     ]);
     expect(rows.map((row) => row.querySelector(".service__number")?.textContent)).toEqual([
       "01",
@@ -42,7 +42,7 @@ describe("Services", () => {
       "CMS",
       "GSAP",
       "Interactions",
-      "Responsive builds",
+      "Responsive",
     ]);
   });
 

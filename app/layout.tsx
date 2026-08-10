@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Manrope } from "next/font/google";
 import "./globals.css";
+import { siteContent } from "@/lib/content";
 
 const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
@@ -17,16 +18,14 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
-  title: "Asad Hamid — Shopify & WordPress Developer",
-  description:
-    "Custom Shopify and WordPress development for brands, businesses, and agencies that care about speed, detail, and growth.",
+  title: siteContent.metadata.title,
+  description: siteContent.metadata.description,
   metadataBase: new URL("https://asadhamid.co"),
   openGraph: {
-    title: "Asad Hamid — Shopify & WordPress Developer",
-    description:
-      "Custom Shopify and WordPress development for brands, businesses, and agencies.",
-    url: "https://asadhamid.co",
-    siteName: "Asad Hamid",
+    title: siteContent.metadata.title,
+    description: siteContent.metadata.description,
+    url: siteContent.metadata.url,
+    siteName: siteContent.metadata.siteName,
     type: "website",
   },
 };

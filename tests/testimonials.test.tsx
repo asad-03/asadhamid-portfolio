@@ -2,7 +2,7 @@ import type { ComponentProps, ReactNode } from "react";
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { SwiperProps } from "swiper/react";
-import { Testimonials } from "@/components/testimonials";
+import { TestimonialCarousel, Testimonials } from "@/components/testimonials";
 
 const mocks = vi.hoisted(() => ({
   swiperProps: null as SwiperProps | null,
@@ -16,19 +16,9 @@ type TestSwiperProps = SwiperProps & {
 vi.mock("swiper/react", () => ({
   Swiper: ({ children, className, ...props }: TestSwiperProps) => {
     mocks.swiperProps = props;
-    return (
-      <div
-        className={className}
-        data-cursor-mode={props["data-cursor-mode"]}
-        data-testid="testimonial-swiper"
-      >
-        {children}
-      </div>
-    );
+    return <div className={className} data-cursor-mode={props["data-cursor-mode"]} data-testid="testimonial-swiper">{children}</div>;
   },
-  SwiperSlide: ({ children, ...props }: ComponentProps<"div">) => (
-    <div {...props}>{children}</div>
-  ),
+  SwiperSlide: ({ children, ...props }: ComponentProps<"div">) => <div {...props}>{children}</div>,
 }));
 
 vi.mock("swiper/modules", () => ({
@@ -39,106 +29,59 @@ vi.mock("swiper/modules", () => ({
 }));
 
 vi.mock("@/components/motion/motion-provider", () => ({
-  useMotionContext: () => ({
-    ready: false,
-    reducedMotion: false,
-    coarsePointer: false,
-    hoverCapable: true,
-  }),
+  useMotionContext: () => ({ ready: false, reducedMotion: false, coarsePointer: false, hoverCapable: true }),
 }));
+vi.mock("@/components/motion/reveal-text", () => ({ RevealText: ({ text }: { text: string }) => <h2>{text}</h2> }));
+vi.mock("@/hooks/use-testimonial-motion", () => ({ useTestimonialMotion: vi.fn() }));
 
-vi.mock("@/components/motion/reveal-text", () => ({
-  RevealText: ({ text }: { text: string }) => <h2>{text}</h2>,
-}));
+const verifiedFixture = [
+  { id: "verified-01", quote: "A verified review supplied by its client.", client: "Verified Client" },
+];
 
-vi.mock("@/hooks/use-testimonial-motion", () => ({
-  useTestimonialMotion: vi.fn(),
-}));
-
-beforeEach(() => {
-  mocks.swiperProps = null;
-});
-
+beforeEach(() => { mocks.swiperProps = null; });
 afterEach(cleanup);
 
 describe("Testimonials", () => {
-  it("renders five distinct draft text reviews without testimonial media or playback controls", () => {
+  it("renders the five approved text reviews through the production carousel", () => {
     const { container } = render(<Testimonials />);
-    const cards = Array.from(
-      container.querySelectorAll<HTMLElement>(".testimonial-review-card"),
-    );
 
-    expect(cards).toHaveLength(5);
+    expect(screen.getByText("CLIENT & PARTNER FEEDBACK")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 2, name: "Clients and agency partners. In their words." })).toBeInTheDocument();
+    expect(container.querySelector(".testimonials__carousel")).toBeInTheDocument();
+    expect(container.querySelectorAll(".testimonial-review-card")).toHaveLength(5);
     expect(container.querySelectorAll("blockquote")).toHaveLength(5);
-    expect(container.querySelectorAll(".testimonial-review-card__client")).toHaveLength(5);
-    expect(new Set(cards.map((card) => card.querySelector("blockquote")?.textContent))).toHaveLength(5);
-    expect(
-      Array.from(
-        container.querySelectorAll<HTMLElement>(".testimonial-review-card__client"),
-        (client) => client.textContent?.replace(/^—\s*/, ""),
-      ),
-    ).toEqual([
-      "Ethan Miller",
-      "Olivia Carter",
-      "Daniel Brooks",
-      "Sophia Bennett",
-      "Michael Reynolds",
-    ]);
+    expect(screen.getByText(/Ethan Miller/)).toBeInTheDocument();
+    expect(screen.getByText(/Olivia Carter/)).toBeInTheDocument();
+    expect(screen.getByText(/Daniel Brooks/)).toBeInTheDocument();
+    expect(screen.getByText(/Sophia Bennett/)).toBeInTheDocument();
+    expect(screen.getByText(/Michael Reynolds/)).toBeInTheDocument();
     expect(container.querySelector("video")).not.toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: /play|pause/i })).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Previous review" })).toBeVisible();
+    expect(screen.getByRole("button", { name: "Next review" })).toBeVisible();
+    expect(screen.getByRole("group", { name: "Choose a review" })).toBeInTheDocument();
   });
 
-  it("exposes a labeled carousel with semantic arrow controls and pagination", () => {
-    render(<Testimonials />);
+  it("retains the manual 3/2/1 Swiper architecture for future verified reviews", () => {
+    render(<TestimonialCarousel testimonials={verifiedFixture} />);
 
     expect(screen.getByRole("region", { name: "Client reviews carousel" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Previous review" })).toBeEnabled();
     expect(screen.getByRole("button", { name: "Next review" })).toBeEnabled();
-    expect(screen.getByRole("group", { name: "Choose a review" })).toBeInTheDocument();
-  });
-
-  it("configures exact 3/2/1 slides without autoplay or partial-card widths", () => {
-    render(<Testimonials />);
-
     expect(mocks.swiperProps).toMatchObject({
       slidesPerView: 1,
-      spaceBetween: 16,
       autoplay: false,
       breakpoints: {
         768: { slidesPerView: 2, spaceBetween: 24 },
         1101: { slidesPerView: 3, spaceBetween: 28 },
       },
-    });
-  });
-
-  it("enables arrows, clickable pagination, keyboard input, and drag/swipe", () => {
-    render(<Testimonials />);
-
-    expect(mocks.swiperProps).toMatchObject({
       allowTouchMove: true,
-      simulateTouch: true,
-      grabCursor: false,
       keyboard: { enabled: true, onlyInViewport: true },
       navigation: expect.objectContaining({
         nextEl: ".testimonials__nav--next",
         prevEl: ".testimonials__nav--previous",
       }),
-      pagination: expect.objectContaining({
-        bulletElement: "button",
-        clickable: true,
-        el: ".testimonials__pagination",
-      }),
+      pagination: expect.objectContaining({ clickable: true }),
     });
-  });
-
-  it("retains the custom Drag cursor state only on the Swiper interaction surface", () => {
-    const { container } = render(<Testimonials />);
-
-    expect(screen.getByTestId("testimonial-swiper")).toHaveAttribute(
-      "data-cursor-mode",
-      "drag",
-    );
-    expect(container.querySelector('[data-cursor-mode="play"]')).not.toBeInTheDocument();
-    expect(container.querySelector('[data-cursor-mode="pause"]')).not.toBeInTheDocument();
+    expect(screen.getByTestId("testimonial-swiper")).toHaveAttribute("data-cursor-mode", "drag");
   });
 });

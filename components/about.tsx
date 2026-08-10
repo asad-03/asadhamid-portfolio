@@ -19,9 +19,8 @@ export function About() {
       <div className="container">
         <div className="about__stage">
           <div className="about__intro">
-            <span className="section-kicker">About me</span>
-            <h2 className="about__headline">{siteContent.about.headline}</h2>
-            <p className="about__supporting">{siteContent.about.supporting}</p>
+            <span className="section-kicker">{siteContent.about.eyebrow}</span>
+            <h2 className="about__headline">{siteContent.about.primary}</h2>
           </div>
 
           <div className="about__visuals">
@@ -37,7 +36,7 @@ export function About() {
                 className="about__portrait"
                 sizes="(max-width: 560px) 92vw, (max-width: 920px) 72vw, 42vw"
               />
-              <span className="about__media-note">Direct collaboration / No handoffs</span>
+              <span className="about__media-note">{siteContent.about.signal}</span>
             </div>
           </div>
 

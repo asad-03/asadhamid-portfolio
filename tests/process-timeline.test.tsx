@@ -13,17 +13,17 @@ describe("Working Rhythm number-led stages", () => {
     const { container } = render(<Process />);
     const heading = screen.getByRole("heading", {
       level: 2,
-      name: "Clear enough for the team. Detailed enough for the build.",
+      name: "Plain enough to brief a team. Precise enough to build from.",
     });
 
     expect(heading).toHaveTextContent(
-      "Clear enough for the team. Detailed enough for the build.",
+      "Plain enough to brief a team. Precise enough to build from.",
     );
     expect(
       within(heading).getByText("team.", { selector: ".process__accent" }),
     ).toBeInTheDocument();
     expect(
-      within(heading).getByText("build.", { selector: ".process__accent" }),
+      within(heading).getByText("build", { selector: ".process__accent" }),
     ).toBeInTheDocument();
     expect(container.querySelector(".reveal-text")).toBeNull();
     expect(container.querySelector(".reveal")).toBeNull();
@@ -40,10 +40,10 @@ describe("Working Rhythm number-led stages", () => {
     );
     expect(stages).toHaveLength(4);
     expect(stages.map((stage) => stage.textContent)).toEqual([
-      "01UnderstandGoals, audience, constraints, content, and the real business problem behind the request.",
-      "02BuildA maintainable implementation using the platform properly instead of fighting it.",
-      "03RefineResponsive QA, performance checks, interaction polish, and content-level details.",
-      "04SupportA clean handoff, practical documentation, and help after launch when the business changes.",
+      "01UnderstandThe goals, the audience, the constraints, and the business problem hiding behind the ticket.",
+      "02BuildA maintainable implementation that works with the platform instead of forcing it.",
+      "03RefineResponsive QA, performance passes, and the interaction details that make it feel finished.",
+      "04SupportA clean handoff, real documentation, and help after launch as the business shifts.",
     ]);
     stages.forEach((stage) => {
       expect(stage.children[0]).toHaveClass("process-stage__number");

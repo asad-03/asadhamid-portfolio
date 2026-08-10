@@ -21,15 +21,14 @@ export function Contact() {
     <footer ref={rootRef} className="contact section">
       <div className="container">
         <Reveal className="contact__topline">
-          <span className="section-kicker">Have something in mind?</span>
-          <span>{siteContent.identity.availability}</span>
+          <span className="section-kicker">{siteContent.contactCta.label}</span>
         </Reveal>
 
         <div className="contact__headline">
           <KineticText
             as="h2"
-            text="Let’s work together."
-            lines={["Let’s work", "together."]}
+            text={siteContent.contactCta.heading}
+            lines={["Let's build something", "your clients will thank you for."]}
           />
         </div>
 
@@ -44,12 +43,12 @@ export function Contact() {
               aria-label={`Contact Asad on WhatsApp at ${siteContent.contact.phoneDisplay}`}
             >
               <Magnetic className="contact__channel-visual">
-                <span className="contact__channel-label">Phone / WhatsApp</span>
+                <span className="contact__channel-label">{siteContent.contactCta.phoneLabel}</span>
                 <span className="contact__channel-value">
                   {siteContent.contact.phoneDisplay}
                 </span>
                 <span className="contact__channel-action">
-                  WhatsApp / Call
+                  {siteContent.contactCta.phoneLabel}
                   <ArrowUpRightIcon />
                 </span>
               </Magnetic>
@@ -61,12 +60,12 @@ export function Contact() {
               aria-label={`Email Asad at ${siteContent.contact.email}`}
             >
               <Magnetic className="contact__channel-visual">
-                <span className="contact__channel-label">Email</span>
+                <span className="contact__channel-label">{siteContent.contactCta.emailLabel}</span>
                 <span className="contact__channel-value">
                   {siteContent.contact.email}
                 </span>
                 <span className="contact__channel-action">
-                  Email
+                  {siteContent.contactCta.emailLabel}
                   <ArrowUpRightIcon />
                 </span>
               </Magnetic>
@@ -76,8 +75,7 @@ export function Contact() {
 
         <div className="contact__footer">
           <div>
-            <strong>{siteContent.identity.name}</strong>
-            <span>{siteContent.identity.role}</span>
+            <strong>{siteContent.footer.identity}</strong>
           </div>
           <div
             className="contact__footer-channels"
@@ -110,8 +108,8 @@ export function Contact() {
             >
               LinkedIn
             </a>
-            <span>{siteContent.identity.location}</span>
-            <span>© {new Date().getFullYear()}</span>
+            <span>{siteContent.footer.location}</span>
+            <span>{siteContent.footer.copyright}</span>
           </div>
         </div>
       </div>

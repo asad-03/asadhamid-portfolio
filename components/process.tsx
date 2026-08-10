@@ -13,15 +13,15 @@ export function Process() {
       <div className="container">
         <div className="process__intro">
           <span className="section-kicker process__eyebrow">
-            The working rhythm
+            {siteContent.processIntro.eyebrow}
           </span>
           <h2 id="process-title" className="process__headline">
             <span className="process__headline-line">
-              Clear enough for the <span className="process__accent">team.</span>
+              Plain enough to brief a <span className="process__accent">team.</span>
             </span>
             {" "}
             <span className="process__headline-line">
-              Detailed enough for the <span className="process__accent">build.</span>
+              Precise enough to <span className="process__accent">build</span> from.
             </span>
           </h2>
         </div>

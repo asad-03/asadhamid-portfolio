@@ -1,6 +1,7 @@
 import { cleanup, render, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { About } from "@/components/about";
+import { Agencies } from "@/components/agencies";
 import { Contact } from "@/components/contact";
 import { Process } from "@/components/process";
 import { Services } from "@/components/services";
@@ -92,6 +93,41 @@ afterEach(() => {
 });
 
 describe("grouped section choreography", () => {
+  it("gives Agencies one dedicated paused timeline and once-only trigger", async () => {
+    const { container } = render(<Agencies />);
+    const root = container.querySelector(".agencies");
+    const eyebrow = container.querySelector(".agencies__eyebrow");
+    const headingAndIntro = [
+      container.querySelector(".agencies__heading"),
+      container.querySelector(".agencies__intro-copy"),
+    ];
+    const atmosphere = container.querySelector(".agencies__atmosphere");
+    const pillars = Array.from(container.querySelectorAll(".agencies__pillar"));
+    const pillarTargets = pillars.map((pillar) => [
+      pillar.querySelector(".agencies__pillar-number"),
+      pillar.querySelector(".agencies__pillar-copy"),
+    ]);
+
+    await waitFor(() => expect(mocks.ScrollTrigger.create).toHaveBeenCalledTimes(1));
+
+    expect(mocks.gsap.timeline).toHaveBeenCalledTimes(1);
+    expect(mocks.gsap.timeline).toHaveBeenCalledWith({ paused: true });
+    expect(mocks.timeline.fromTo.mock.calls.map(([target]) => target)).toEqual([
+      eyebrow,
+      headingAndIntro,
+      atmosphere,
+      ...pillarTargets,
+    ]);
+    expect(mocks.ScrollTrigger.create).toHaveBeenCalledWith(
+      expect.objectContaining({
+        trigger: root,
+        animation: mocks.timeline,
+        start: "top 82%",
+        once: true,
+      }),
+    );
+  });
+
   it("creates one trigger for Services and staggers its targets", async () => {
     const { container } = render(<Services />);
     const targets = Array.from(container.querySelectorAll(".service"));
@@ -168,7 +204,6 @@ describe("grouped section choreography", () => {
     await waitFor(() => expect(mocks.ScrollTrigger.create).toHaveBeenCalled());
     const eyebrow = about.container.querySelector(".about .section-kicker");
     const headline = about.container.querySelector(".about__headline");
-    const supporting = about.container.querySelector(".about__supporting");
     const frame = about.container.querySelector(".about__portrait-frame");
     const portrait = about.container.querySelector(".about__portrait");
     const body = about.container.querySelector(".about__body");
@@ -179,7 +214,6 @@ describe("grouped section choreography", () => {
     expect(mocks.timeline.fromTo.mock.calls.map(([target]) => target)).toEqual([
       eyebrow,
       headline,
-      supporting,
       frame,
       portrait,
       body,
@@ -215,6 +249,16 @@ describe("grouped section choreography", () => {
 
     expect(mocks.loadGsap).not.toHaveBeenCalled();
     expect(container.querySelectorAll(".process-stage")).toHaveLength(4);
+    expect(container.querySelector("[style*='opacity: 0']")).toBeNull();
+  });
+
+  it("keeps Agency content visible and bypasses GSAP for reduced motion", async () => {
+    mocks.setCapabilities({ ...mocks.capabilities, reducedMotion: true });
+    const { container } = render(<Agencies />);
+    await Promise.resolve();
+
+    expect(mocks.loadGsap).not.toHaveBeenCalled();
+    expect(container.querySelectorAll(".agencies__pillar")).toHaveLength(4);
     expect(container.querySelector("[style*='opacity: 0']")).toBeNull();
   });
 

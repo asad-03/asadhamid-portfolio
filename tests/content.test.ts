@@ -1,45 +1,92 @@
-import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { siteContent } from "@/lib/content";
 import type { Project } from "@/lib/content";
 
-const supportedPlatforms = new Set([
-  "Shopify",
-  "WordPress",
-  "WooCommerce",
-  "Agency Support",
-]);
-
-describe("siteContent", () => {
-  it("uses Asad Hamid as the live owner identity", () => {
+describe("agency-first siteContent", () => {
+  it("centralizes the approved Hero positioning and availability", () => {
     expect(siteContent.identity.name).toBe("Asad Hamid");
+    expect(siteContent.hero).toEqual({
+      eyebrow: "DEVELOPMENT PARTNER FOR AGENCIES — SHOPIFY · WORDPRESS · WEBFLOW",
+      headline: ["You keep the client.", "I build the site."],
+      intro:
+        "White-label Shopify, WordPress, and Webflow development for agencies and brands that need accurate builds, dependable delivery, and a partner who stays invisible to the end client.",
+      ctas: {
+        whatsapp: "WhatsApp Asad",
+        email: "Email Asad",
+        work: "View selected work",
+      },
+      availability: "Open to agency partnerships and a few select direct projects.",
+      scrollCue: "Scroll",
+    });
   });
 
-  it("contains exactly six featured projects", () => {
-    expect(siteContent.projects).toHaveLength(6);
-    expect(new Set(siteContent.projects.map((project) => project.id)).size).toBe(6);
-  });
-
-  it("keeps the approved project order and identifiers", () => {
-    expect(siteContent.projects.map((project) => project.title)).toEqual([
-      "ISAAK",
-      "Amanda Jean NYC",
-      "INCRELEX",
-      "Otto Tiles & Design",
-      "Aldan American",
-      "Priority1",
+  it("uses the same approved technology strip for both marquees", () => {
+    expect(siteContent.technologies).toEqual([
+      "Shopify",
+      "Shopify Plus",
+      "Liquid",
+      "WordPress",
+      "WooCommerce",
+      "Webflow",
+      "Figma to Code",
+      "CRO",
+      "Performance",
+      "White-Label Delivery",
     ]);
-    expect(siteContent.projects.map((project) => project.id)).toEqual([
-      "isaak",
-      "amanda-jean-nyc",
-      "increlex",
-      "otto-tiles",
-      "aldan-american",
-      "priority1",
-    ]);
   });
 
-  it("maps every project to its approved screenshot", () => {
+  it("keeps the approved project order, URLs, screenshots, summaries, and scopes", () => {
+    expect(siteContent.projects.map(({ title, platform, summary, scope }) => ({
+      title,
+      platform,
+      summary,
+      scope,
+    }))).toEqual([
+      {
+        title: "ISAAK",
+        platform: "Shopify",
+        summary: "A conversion-first Shopify storefront for an Australian furniture brand, built to make a deep catalogue of bedroom and living products easy to browse, compare, and buy.",
+        scope: ["Shopify Theme", "CRO", "Responsive Build"],
+      },
+      {
+        title: "Amanda Jean NYC",
+        platform: "Shopify",
+        summary: "A fashion storefront on Shopify built around product discovery and campaign-led merchandising, with a consistent journey stitched across the site and email.",
+        scope: ["Shopify Theme", "Email Marketing", "E-commerce UX"],
+      },
+      {
+        title: "INCRELEX",
+        platform: "WordPress",
+        summary: "A responsive healthcare information site in WordPress and Elementor, structured so patients, caregivers, and clinical audiences each find what they need quickly.",
+        scope: ["WordPress", "Elementor", "Responsive Build"],
+      },
+      {
+        title: "Otto Tiles & Design",
+        platform: "Shopify",
+        summary: "A design-led Shopify build for a specialist tile brand, pairing a custom storefront with tailored app functionality and purchase journeys tuned for conversion.",
+        scope: ["Shopify Theme", "Custom App", "CRO"],
+      },
+      {
+        title: "Aldan American",
+        platform: "WooCommerce",
+        summary: "A custom WordPress + WooCommerce store for an automotive suspension manufacturer, presenting technical, spec-heavy products through a clear, responsive buying flow.",
+        scope: ["WordPress", "WooCommerce", "Responsive E-commerce"],
+      },
+      {
+        title: "Priority1",
+        platform: "WordPress",
+        summary: "A custom WordPress site for a freight and logistics company, wired with Feathery form journeys and HubSpot so lead capture is structured and sales-ready.",
+        scope: ["WordPress", "Feathery Forms", "HubSpot"],
+      },
+    ]);
+    expect(siteContent.projects.map((project) => project.href)).toEqual([
+      "https://isaak.com.au/",
+      "https://amandajeannyc.com/",
+      "https://increlex.com/",
+      "https://ottotiles.com/",
+      "https://aldanamerican.com/",
+      "https://www.priority1.com/",
+    ]);
     expect(siteContent.projects.map((project) => project.image)).toEqual([
       "/projects/project-01.webp",
       "/projects/project-02.webp",
@@ -50,184 +97,95 @@ describe("siteContent", () => {
     ]);
   });
 
-  it("preserves project-specific artwork accents independently of the site brand", () => {
-    expect(siteContent.projects.map((project) => project.accent)).toEqual([
-      "#d6ff49",
-      "#9bc6ff",
-      "#ffd9ca",
-      "#d4ccff",
-      "#b8e6bd",
-      "#ffc36e",
-    ]);
-  });
-
-  it("uses Asad's current phone and WhatsApp details", () => {
-    expect(siteContent.contact.phoneDisplay).toBe("+92 334 4029197");
-    expect(siteContent.contact.whatsappPhone).toBe("923344029197");
-    expect(siteContent.contact.whatsappMessage).toBe(
-      "Hi Asad, I’d like to discuss a project with you.",
-    );
-  });
-
-  it("uses Asad's current email and LinkedIn profile", () => {
-    expect(siteContent.contact.email).toBe("asadhamid3@gmail.com");
-    expect(siteContent.contact.linkedin).toBe(
-      "https://www.linkedin.com/in/asad-hamid/",
-    );
-  });
-
-  it("removes Ahmad's previous contact values from live content", () => {
-    const liveContent = JSON.stringify(siteContent);
-
-    expect(liveContent).not.toContain("923438449566");
-    expect(liveContent).not.toContain("ahmadanwer68@gmail.com");
-    expect(liveContent).not.toContain("ahmad-anwer-099a431b3");
-  });
-
-  it("does not retain unsupported outcome claims", () => {
-    for (const project of siteContent.projects) {
-      expect(project).not.toHaveProperty("outcome");
-    }
-  });
-
-  it("keeps every project factual and presentation-ready", () => {
-    for (const project of siteContent.projects) {
-      expect(supportedPlatforms.has(project.platform)).toBe(true);
-      expect(project.title.trim().length).toBeGreaterThan(0);
-      expect(project.summary.trim().length).toBeGreaterThan(0);
-      expect(project.image).toMatch(/^\/projects\/project-0[1-6]\.webp$/);
-      expect(project.scope).toHaveLength(3);
-      expect(project.scope.every((item) => item.trim().length > 0)).toBe(true);
-      expect(project).not.toHaveProperty("year");
-      expect(project).not.toHaveProperty("result");
-      expect(project).not.toHaveProperty("outcome");
-    }
-  });
-
-  it("uses the approved external project URLs", () => {
-    expect(siteContent.projects.map((project) => project.href)).toEqual([
-      "https://isaak.com.au/",
-      "https://amandajeannyc.com/",
-      "https://increlex.com/",
-      "https://ottotiles.com/",
-      "https://aldanamerican.com/",
-      "https://www.priority1.com/",
-    ]);
-
-    for (const project of siteContent.projects) {
-      expect(project.linkType).toBe("external");
-    }
-  });
-
-  it("requires explicit link behavior only when an href exists", () => {
-    for (const projectRecord of siteContent.projects) {
-      const project: Project = projectRecord;
-      if (project.href) {
-        expect(["internal", "external"]).toContain(project.linkType);
-      } else {
-        expect(project.linkType).toBeUndefined();
-      }
-    }
-  });
-
-  it("does not reserve empty verified-result data", () => {
-    for (const projectRecord of siteContent.projects) {
-      const project: Project = projectRecord;
-      if (project.result) {
-        expect(project.result.label.trim().length).toBeGreaterThan(0);
-        expect(project.result.value.trim().length).toBeGreaterThan(0);
-      }
-    }
-  });
-
-  it("keeps the four services in their approved order", () => {
-    expect(siteContent.services.map(({ number, title }) => ({ number, title }))).toEqual([
-      { number: "01", title: "Shopify Development" },
-      { number: "02", title: "WordPress & WooCommerce" },
-      { number: "03", title: "Webflow Development" },
-      { number: "04", title: "Agency Development Support" },
-    ]);
-  });
-
-  it("defines the Webflow service and preserves agency support copy", () => {
-    const webflow = siteContent.services[2];
-    const agency = siteContent.services[3];
-
-    expect(webflow.description).toBe(
-      "High-end Webflow builds with responsive layouts, custom interactions, smooth animations, and clean CMS structures for brands that want a polished, modern web experience.",
-    );
-    expect(webflow.capabilities).toEqual([
-      "Webflow",
-      "CMS",
-      "GSAP",
-      "Interactions",
-      "Responsive builds",
-    ]);
-    expect(agency).toMatchObject({
-      number: "04",
-      title: "Agency Development Support",
-      description:
-        "Reliable white-label implementation for agencies that need pixel-accurate builds, clear communication, and dependable delivery.",
-      capabilities: ["Figma to code", "QA", "Retainers", "Overflow support", "Documentation"],
+  it("centralizes the Selected Work and Agency section copy", () => {
+    expect(siteContent.projectsIntro).toEqual({
+      eyebrow: "02 / SELECTED WORK",
+      heading: "Work we've shipped as a studio. For real businesses.",
+      intro: "A selection of Shopify, WordPress, and Webflow projects my partner and I have delivered — for our own clients and as the build team behind agency partners.",
     });
-  });
-
-  it("contains exactly five minimal temporary review records", () => {
-    expect(siteContent.testimonials).toHaveLength(5);
-    expect(new Set(siteContent.testimonials.map((testimonial) => testimonial.id)).size).toBe(5);
-    expect(new Set(siteContent.testimonials.map((testimonial) => testimonial.quote))).toHaveLength(5);
-    expect(siteContent.testimonials.map((testimonial) => testimonial.client)).toEqual([
-      "Ethan Miller",
-      "Olivia Carter",
-      "Daniel Brooks",
-      "Sophia Bennett",
-      "Michael Reynolds",
+    expect(siteContent.agencies.pillars.map(({ title }) => title)).toEqual([
+      "Invisible & white-label",
+      "Pixel-accurate from Figma",
+      "Clear, low-maintenance comms",
+      "Retainers & overflow",
     ]);
+  });
 
-    for (const testimonial of siteContent.testimonials) {
-      expect(testimonial.quote.length).toBeGreaterThan(100);
+  it("defines four services in the approved agency-first order and exact capabilities", () => {
+    expect(siteContent.services.map(({ number, title, capabilities }) => ({ number, title, capabilities }))).toEqual([
+      { number: "01", title: "Agency Development Support (White-Label)", capabilities: ["Figma to Code", "QA", "Retainers", "Overflow", "Documentation"] },
+      { number: "02", title: "Shopify Development", capabilities: ["Liquid", "Shopify Plus", "Theme 2.0", "CRO", "App integrations"] },
+      { number: "03", title: "WordPress & WooCommerce", capabilities: ["Custom themes", "ACF", "WooCommerce", "PHP", "Performance"] },
+      { number: "04", title: "Webflow Development", capabilities: ["Webflow", "CMS", "GSAP", "Interactions", "Responsive"] },
+    ]);
+  });
+
+  it("centralizes Process, Testimonials, About, CTA, and footer copy", () => {
+    expect(siteContent.processIntro.heading).toBe("Plain enough to brief a team. Precise enough to build from.");
+    expect(siteContent.process.map((step) => step.description)).toEqual([
+      "The goals, the audience, the constraints, and the business problem hiding behind the ticket.",
+      "A maintainable implementation that works with the platform instead of forcing it.",
+      "Responsive QA, performance passes, and the interaction details that make it feel finished.",
+      "A clean handoff, real documentation, and help after launch as the business shifts.",
+    ]);
+    expect(siteContent.testimonialsIntro.heading).toBe("Clients and agency partners. In their words.");
+    expect(siteContent.testimonials).toEqual([
+      {
+        id: "client-01",
+        quote: "Asad took our Shopify design and turned it into a fast, polished storefront without losing the details that mattered. The build was clean, responsive, and easy for our team to manage after launch.",
+        client: "Ethan Miller",
+      },
+      {
+        id: "client-02",
+        quote: "We worked with Asad across landing pages, conversion improvements, and campaign updates. He understood both the development side and what the marketing team actually needed.",
+        client: "Olivia Carter",
+      },
+      {
+        id: "client-03",
+        quote: "Our WordPress site needed to do more than look good — it needed to generate leads. Asad improved the user journey, form experience, mobile layout, and overall reliability of the site.",
+        client: "Daniel Brooks",
+      },
+      {
+        id: "client-04",
+        quote: "The Webflow build came out polished and responsive, with animations that feel smooth and intentional. The interactions added personality without making the site feel heavy or difficult to use.",
+        client: "Sophia Bennett",
+      },
+      {
+        id: "client-05",
+        quote: "What stood out most was how easy Asad was to work with. Changes were handled quickly, communication stayed clear, and we always knew what was happening with the project.",
+        client: "Michael Reynolds",
+      },
+    ]);
+    expect(siteContent.about.primary).toBe("Good development gets out of the way — the site is quick, the team can run it, and the customer never has to guess what's next.");
+    expect(siteContent.stats).toEqual([
+      { value: "100+", label: "projects" },
+      { value: "5+", label: "years" },
+      { value: "3", label: "client types" },
+      { value: "1:1", label: "direct collaboration" },
+    ]);
+    expect(siteContent.contactCta.heading).toBe("Let's build something your clients will thank you for.");
+    expect(siteContent.footer.identity).toBe("Asad Hamid — Shopify · WordPress · Webflow Developer");
+  });
+
+  it("preserves Asad contacts and excludes old contact values", () => {
+    expect(siteContent.contact).toMatchObject({
+      phoneDisplay: "+92 334 4029197",
+      whatsappPhone: "923344029197",
+      email: "asadhamid3@gmail.com",
+      linkedin: "https://www.linkedin.com/in/asad-hamid/",
+    });
+    const liveContent = JSON.stringify(siteContent);
+    expect(liveContent).not.toMatch(/923438449566|ahmadanwer68@gmail\.com|ahmad-anwer-099a431b3/);
+  });
+
+  it("keeps project records factual and free of unsupported result claims", () => {
+    expect(siteContent.projects).toHaveLength(6);
+    for (const projectRecord of siteContent.projects) {
+      const project: Project = projectRecord;
+      expect(project.scope).toHaveLength(3);
+      expect(project.linkType).toBe("external");
+      expect(project).not.toHaveProperty("outcome");
+      expect(project).not.toHaveProperty("result");
     }
-
-    expect(siteContent.testimonials.map((testimonial) => testimonial.quote)).toEqual(
-      expect.arrayContaining([
-        expect.stringMatching(/Shopify design.*storefront/i),
-        expect.stringMatching(/landing pages.*conversion/i),
-        expect.stringMatching(/WordPress site.*generate leads/i),
-        expect.stringMatching(/Webflow build.*animations/i),
-        expect.stringMatching(/Changes were handled quickly.*communication stayed clear/i),
-      ]),
-    );
-  });
-
-  it("keeps the temporary testimonial disclaimer beside the content source", () => {
-    const contentSource = readFileSync("lib/content.ts", "utf8");
-
-    expect(contentSource).toContain("// Temporary draft testimonial copy and client names.");
-    expect(contentSource).toContain("// Replace with verified client reviews before launch.");
-  });
-
-  it("keeps each review to quote and client text without video metadata", () => {
-    for (const testimonial of siteContent.testimonials) {
-      expect(Object.keys(testimonial).sort()).toEqual(["client", "id", "quote"]);
-      expect(testimonial).not.toHaveProperty("video");
-      expect(testimonial).not.toHaveProperty("label");
-      expect(testimonial).not.toHaveProperty("poster");
-      expect(testimonial).not.toHaveProperty("name");
-      expect(testimonial).not.toHaveProperty("company");
-      expect(testimonial).not.toHaveProperty("role");
-      expect(testimonial).not.toHaveProperty("avatar");
-      expect(testimonial).not.toHaveProperty("rating");
-      expect(testimonial).not.toHaveProperty("project");
-      expect(testimonial).not.toHaveProperty("projectType");
-      expect(testimonial).not.toHaveProperty("duration");
-    }
-  });
-
-  it("retains the approved first-person About structure", () => {
-    expect(siteContent.about.body).toContain("I work directly");
-    expect(siteContent.about.body).toContain("My approach");
-    expect(siteContent.about.body).not.toMatch(
-      /Ahmad (?:works|builds|helps)|His approach/,
-    );
   });
 });

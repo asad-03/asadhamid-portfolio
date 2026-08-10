@@ -27,15 +27,15 @@ export function Hero() {
         <div className="hero__grid container">
           <div className="hero__eyebrow">
             <span className="status-dot" />
-            {siteContent.identity.role}
+            {siteContent.hero.eyebrow}
           </div>
 
           <div className="hero__headline-wrap">
             <KineticText
               as="h1"
               className="hero__headline"
-              text={siteContent.identity.headline.join(" ")}
-              lines={siteContent.identity.headline}
+              text={siteContent.hero.headline.join(" ")}
+              lines={siteContent.hero.headline}
               lineMaskClassName="hero__line-mask"
               getLineClassName={(index) =>
                 index === 1 ? "hero__line hero__line--accent" : "hero__line"
@@ -50,7 +50,7 @@ export function Hero() {
               <MediaFallback
                 src={siteContent.identity.portrait}
                 fallbackSrc="/placeholders/portrait.svg"
-                alt="Asad Hamid, Shopify and WordPress developer"
+                alt="Asad Hamid, Shopify, WordPress, and Webflow developer"
                 sizes="(max-width: 767px) 78vw, 42vw"
                 preload
               />
@@ -78,7 +78,7 @@ export function Hero() {
           </div>
 
           <div className="hero__intro">
-            <p>{siteContent.identity.intro}</p>
+            <p>{siteContent.hero.intro}</p>
             <div className="hero__actions">
               <div className="hero__contact-pair">
                 <a
@@ -88,19 +88,19 @@ export function Hero() {
                   rel="noreferrer"
                   data-cursor-mode="message"
                 >
-                  <Magnetic>WhatsApp Asad</Magnetic>
+                  <Magnetic>{siteContent.hero.ctas.whatsapp}</Magnetic>
                 </a>
                 <a
                   className="button button--brand hero__contact-action"
                   href={`mailto:${siteContent.contact.email}`}
                   data-cursor-mode="email"
                 >
-                  <Magnetic>Email Asad</Magnetic>
+                  <Magnetic>{siteContent.hero.ctas.email}</Magnetic>
                 </a>
               </div>
               <a className="text-link" href="#work" data-cursor-mode="work">
                 <Magnetic>
-                  View selected work
+                  {siteContent.hero.ctas.work}
                   <ArrowDownIcon />
                 </Magnetic>
               </a>
@@ -108,12 +108,11 @@ export function Hero() {
           </div>
 
           <div className="hero__meta">
-            <span>{siteContent.identity.availability}</span>
-            <span>For brands, businesses & agencies</span>
+            <span>{siteContent.hero.availability}</span>
           </div>
 
           <a className="hero__scroll" href="#work" aria-label="Scroll to selected work">
-            <span>Scroll</span>
+            <span>{siteContent.hero.scrollCue}</span>
             <ArrowDownIcon />
           </a>
         </div>

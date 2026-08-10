@@ -19,6 +19,13 @@ const baseProject: Project = {
 afterEach(cleanup);
 
 describe("Projects", () => {
+  it("renders the centralized studio-led section introduction", () => {
+    render(<Projects />);
+    expect(screen.getByText("02 / SELECTED WORK")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 2, name: "Work we've shipped as a studio. For real businesses." })).toBeInTheDocument();
+    expect(screen.getByText("A selection of Shopify, WordPress, and Webflow projects my partner and I have delivered — for our own clients and as the build team behind agency partners.")).toBeInTheDocument();
+  });
+
   it("renders all six projects in the approved editorial composition", () => {
     const { container } = render(<Projects />);
     expect(container.querySelectorAll(".featured-project")).toHaveLength(2);

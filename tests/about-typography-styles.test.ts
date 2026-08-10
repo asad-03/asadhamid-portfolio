@@ -9,9 +9,12 @@ function rule(selector: string) {
 }
 
 describe("About compact editorial split", () => {
-  it("uses a compact display headline and smaller supporting statement", () => {
+  it("uses a wider, balanced desktop headline without changing the grid ratio", () => {
     expect(rule(".about__headline")).toMatch(
-      /max-width:\s*10ch;[\s\S]*font-size:\s*clamp\(3rem,\s*4vw,\s*4\.5rem\);[\s\S]*line-height:\s*0\.95;/,
+      /max-width:\s*18ch;[\s\S]*font-size:\s*clamp\(2\.8rem,\s*3\.2vw,\s*3\.75rem\);[\s\S]*line-height:\s*0\.99;[\s\S]*text-wrap:\s*balance;/,
+    );
+    expect(rule(".about__stage")).toMatch(
+      /grid-template-columns:\s*minmax\(0,\s*1fr\)\s*minmax\(22rem,\s*0\.78fr\);/,
     );
     expect(rule(".about__supporting")).toMatch(
       /max-width:\s*20ch;[\s\S]*font-size:\s*clamp\(1\.5rem,\s*2vw,\s*2\.25rem\);[\s\S]*line-height:\s*1\.1;/,
@@ -31,12 +34,15 @@ describe("About compact editorial split", () => {
     );
   });
 
-  it("uses compact tablet and mobile layouts without oversized type", () => {
+  it("widens the tablet measure and removes the mobile measure constraint", () => {
     expect(css).toMatch(
       /@media \(max-width: 820px\)[\s\S]*?\.about__stats\s*\{[^}]*grid-template-columns:\s*repeat\(2,\s*minmax\(0,\s*1fr\)\);/,
     );
     expect(css).toMatch(
-      /@media \(max-width: 560px\)[\s\S]*?\.about__headline\s*\{[^}]*font-size:\s*clamp\(2\.5rem,\s*12vw,\s*3\.5rem\);/,
+      /@media \(max-width: 820px\)[\s\S]*?\.about__headline\s*\{[^}]*max-width:\s*18ch;[^}]*font-size:\s*clamp\(2\.5rem,\s*5\.5vw,\s*3\.25rem\);/,
+    );
+    expect(css).toMatch(
+      /@media \(max-width: 560px\)[\s\S]*?\.about__headline\s*\{[^}]*max-width:\s*none;[^}]*font-size:\s*clamp\(2\.2rem,\s*8vw,\s*3rem\);/,
     );
   });
 });

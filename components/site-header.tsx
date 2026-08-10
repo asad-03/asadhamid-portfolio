@@ -7,13 +7,6 @@ import { buildWhatsAppUrl } from "@/lib/utils";
 import { ArrowUpRightIcon } from "@/components/icons";
 import { Magnetic } from "@/components/motion/magnetic";
 
-const navigation = [
-  { label: "Work", href: "#work" },
-  { label: "Services", href: "#services" },
-  { label: "About", href: "#about" },
-  { label: "Testimonials", href: "#testimonials" },
-];
-
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const whatsappUrl = buildWhatsAppUrl(
@@ -35,7 +28,7 @@ export function SiteHeader() {
         </a>
 
         <nav className="site-nav" aria-label="Primary navigation">
-          {navigation.map((item) => (
+          {siteContent.navigation.map((item) => (
             <a key={item.href} href={item.href}>
               {item.label}
             </a>
@@ -85,7 +78,7 @@ export function SiteHeader() {
             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
           >
             <nav aria-label="Mobile navigation">
-              {navigation.map((item, index) => (
+              {siteContent.navigation.map((item, index) => (
                 <motion.a
                   key={item.href}
                   href={item.href}

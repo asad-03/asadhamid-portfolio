@@ -5,6 +5,15 @@ import { Contact } from "@/components/contact";
 afterEach(cleanup);
 
 describe("Contact", () => {
+  it("renders the centralized agency CTA and complete footer identity", () => {
+    render(<Contact />);
+    expect(screen.getByText("Open to agency partnerships & select projects")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 2, name: "Let's build something your clients will thank you for." })).toBeInTheDocument();
+    expect(screen.getByText("Asad Hamid — Shopify · WordPress · Webflow Developer")).toBeInTheDocument();
+    expect(screen.getByText("Available worldwide")).toBeInTheDocument();
+    expect(screen.getByText("© 2026")).toBeInTheDocument();
+  });
+
   it("promotes WhatsApp and email as equal semantic contact channels", () => {
     const { container } = render(<Contact />);
     const channels = container.querySelector(".contact__channels");
@@ -43,7 +52,11 @@ describe("Contact", () => {
     const footer = container.querySelector(".contact__footer");
 
     expect(footer).not.toBeNull();
-    expect(within(footer as HTMLElement).getByText("Asad Hamid")).toBeInTheDocument();
+    expect(
+      within(footer as HTMLElement).getByText(
+        "Asad Hamid — Shopify · WordPress · Webflow Developer",
+      ),
+    ).toBeInTheDocument();
     const footerChannels = within(footer as HTMLElement).getByTestId("footer-contact-channels");
     const links = within(footerChannels).getAllByRole("link");
     expect(links).toHaveLength(2);

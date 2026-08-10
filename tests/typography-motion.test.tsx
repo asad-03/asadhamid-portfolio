@@ -134,11 +134,11 @@ describe("reusable typography motion ownership", () => {
 
     const heading = screen.getByRole("heading", {
       level: 2,
-      name: "The best development work feels invisible.",
+      name: "Good development gets out of the way — the site is quick, the team can run it, and the customer never has to guess what's next.",
     });
     expect(heading).not.toHaveAttribute("data-typography");
     expect(
-      within(heading).getByText("The best development work feels invisible."),
+      within(heading).getByText("Good development gets out of the way — the site is quick, the team can run it, and the customer never has to guess what's next."),
     ).toBeVisible();
   });
 

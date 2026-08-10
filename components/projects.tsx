@@ -14,12 +14,11 @@ export function Projects() {
       <div className="container">
         <div className="projects__intro section-heading section-heading--split">
           <div>
-            <span className="section-kicker">02 / Selected work</span>
-            <h2>Selected projects.<br />Built for real businesses.</h2>
+            <span className="section-kicker">{siteContent.projectsIntro.eyebrow}</span>
+            <h2>{siteContent.projectsIntro.heading}</h2>
           </div>
           <p>
-            A collection of Shopify and WordPress projects developed for brands,
-            businesses, and agency partners.
+            {siteContent.projectsIntro.intro}
           </p>
         </div>
 

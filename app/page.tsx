@@ -1,4 +1,5 @@
 import { About } from "@/components/about";
+import { Agencies } from "@/components/agencies";
 import { Contact } from "@/components/contact";
 import { CustomCursor } from "@/components/custom-cursor";
 import { Hero } from "@/components/hero";
@@ -24,6 +25,7 @@ export default function HomePage() {
         <Hero />
         <Marquee items={siteContent.technologies} className="credibility-marquee" speed={24} />
         <Projects />
+        <Agencies />
         <Services />
         <Process />
         <Testimonials />

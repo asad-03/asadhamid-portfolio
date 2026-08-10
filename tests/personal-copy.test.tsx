@@ -12,16 +12,16 @@ describe("personal portfolio voice", () => {
     const headings = screen.getAllByRole("heading", { level: 1 });
     expect(headings).toHaveLength(1);
     expect(headings[0]).toHaveAccessibleName(
-      "I build storefronts that move businesses forward.",
+      "You keep the client. I build the site.",
     );
   });
 
   it("presents the About section in Asad's first-person voice", () => {
     const { container } = render(<About />);
 
-    expect(screen.getByText("About me")).toBeInTheDocument();
-    expect(screen.getByText(/I work directly with founders/)).toBeInTheDocument();
-    expect(screen.getByText(/My approach is practical/)).toBeInTheDocument();
+    expect(screen.getByText("ABOUT", { selector: ".section-kicker" })).toBeInTheDocument();
+    expect(screen.getByText(/I build alongside a partner/)).toBeInTheDocument();
+    expect(screen.getByText(/month three/)).toBeInTheDocument();
     expect(container).not.toHaveTextContent(/Ahmad works|Ahmad builds|Ahmad helps|His approach/);
   });
 });

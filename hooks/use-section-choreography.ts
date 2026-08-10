@@ -123,7 +123,6 @@ export function useSectionChoreography(
           } else if (variant === "about") {
             const eyebrow = root.querySelector(".section-kicker");
             const headline = root.querySelector(".about__headline");
-            const supporting = root.querySelector(".about__supporting");
             const frame = root.querySelector(".about__portrait-frame");
             const portrait = root.querySelector(".about__portrait");
             const body = root.querySelector(".about__body");
@@ -158,20 +157,6 @@ export function useSectionChoreography(
               );
             }
 
-            if (supporting) {
-              timeline.fromTo(
-                supporting,
-                { y: textOffset, autoAlpha: 0 },
-                {
-                  y: 0,
-                  autoAlpha: 1,
-                  duration: 0.58,
-                  ease: "power3.out",
-                },
-                0.18,
-              );
-            }
-
             if (frame) {
               timeline.fromTo(
                 frame,
@@ -181,7 +166,7 @@ export function useSectionChoreography(
                   duration: 0.88,
                   ease: "power3.inOut",
                 },
-                0.28,
+                0.18,
               );
             }
 
@@ -195,7 +180,7 @@ export function useSectionChoreography(
                   duration: 0.82,
                   ease: "power3.out",
                 },
-                0.34,
+                0.24,
               );
             }
 
@@ -209,7 +194,7 @@ export function useSectionChoreography(
                   duration: 0.56,
                   ease: "power3.out",
                 },
-                0.48,
+                0.4,
               );
             }
             timeline.fromTo(
@@ -222,7 +207,7 @@ export function useSectionChoreography(
                 stagger: 0.07,
                 ease: "power3.out",
               },
-              0.58,
+              0.5,
             );
           } else {
             const supporting = Array.from(

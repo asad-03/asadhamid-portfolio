@@ -15,11 +15,11 @@ export function Services() {
       <div className="container">
         <div className="section-heading section-heading--split section-heading--light">
           <div>
-            <span className="section-kicker">What I build</span>
-            <RevealText text="Platform expertise without platform-shaped thinking." />
+            <span className="section-kicker">{siteContent.servicesIntro.eyebrow}</span>
+            <RevealText text={siteContent.servicesIntro.heading} />
           </div>
           <p>
-            The right implementation should fit the business, the internal team, and the customer—not merely the theme or plugin that came first.
+            {siteContent.servicesIntro.intro}
           </p>
         </div>
 

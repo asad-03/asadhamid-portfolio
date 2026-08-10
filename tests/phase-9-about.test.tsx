@@ -35,14 +35,14 @@ describe("Phase 9 typography and About composition", () => {
     expect(
       screen.getByRole("heading", {
         level: 2,
-        name: "The best development work feels invisible.",
+        name: "Good development gets out of the way — the site is quick, the team can run it, and the customer never has to guess what's next.",
       }),
     ).toBeInTheDocument();
     expect(
       screen.getByText(
-        "The site is fast, the team can manage it, and the customer always knows what to do next.",
+        "I build alongside a partner as a small, hands-on studio. We work directly with founders, in-house teams, and agencies, turning designs and requirements into Shopify, WordPress, and Webflow sites that hold up after launch. The work is practical and detail-led, and we care as much about month three as we do about launch day.",
       ),
-    ).toHaveClass("about__supporting");
+    ).toHaveClass("about__body");
     expect(screen.getByText(siteContent.about.body)).toBeInTheDocument();
     siteContent.stats.forEach((stat) => {
       expect(screen.getByText(stat.value)).toBeInTheDocument();

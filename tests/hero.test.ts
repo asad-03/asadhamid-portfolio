@@ -8,10 +8,9 @@ const css = readFileSync(join(projectRoot, "app/globals.css"), "utf8");
 
 describe("hero layout contract", () => {
   it("keeps the complete approved headline", () => {
-    expect(siteContent.identity.headline).toEqual([
-      "I build storefronts",
-      "that move businesses",
-      "forward.",
+    expect(siteContent.hero.headline).toEqual([
+      "You keep the client.",
+      "I build the site.",
     ]);
   });
 
@@ -50,6 +49,15 @@ describe("hero layout contract", () => {
     const badge = css.match(/\.platform-tag\s*\{([^}]+)\}/)?.[1] ?? "";
     expect(badge).toContain("box-shadow: none");
     expect(badge).toContain("background: var(--cream)");
+  });
+
+  it("tightens the headline-to-intro gap without changing CTA spacing", () => {
+    const heroIntro = css.match(/\.hero__intro\s*\{([^}]+)\}/)?.[1] ?? "";
+    const heroActions = css.match(/\.hero__actions\s*\{([^}]+)\}/)?.[1] ?? "";
+
+    expect(heroIntro).toContain("margin-top: clamp(1.75rem, 3vw, 2.75rem)");
+    expect(heroIntro).not.toContain("margin-top: clamp(3.25rem, 4.6vw, 4.5rem)");
+    expect(heroActions).toContain("margin-top: clamp(1.5rem, 2vw, 2rem)");
   });
 
   it.each(["shopify", "wordpress", "webflow"])("ships the %s brand mark locally", (brand) => {
