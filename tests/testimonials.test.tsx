@@ -35,26 +35,29 @@ vi.mock("@/components/motion/reveal-text", () => ({ RevealText: ({ text }: { tex
 vi.mock("@/hooks/use-testimonial-motion", () => ({ useTestimonialMotion: vi.fn() }));
 
 const verifiedFixture = [
-  { id: "verified-01", quote: "A verified review supplied by its client.", client: "Verified Client" },
+  { id: "verified-01", quote: "A verified review supplied by its client.", name: "Verified Client", company: "Verified Company" },
 ];
 
 beforeEach(() => { mocks.swiperProps = null; });
 afterEach(cleanup);
 
 describe("Testimonials", () => {
-  it("renders the five approved text reviews through the production carousel", () => {
+  it("renders the four approved text reviews through the production carousel", () => {
     const { container } = render(<Testimonials />);
 
     expect(screen.getByText("CLIENT & PARTNER FEEDBACK")).toBeInTheDocument();
     expect(screen.getByRole("heading", { level: 2, name: "Clients and agency partners. In their words." })).toBeInTheDocument();
     expect(container.querySelector(".testimonials__carousel")).toBeInTheDocument();
-    expect(container.querySelectorAll(".testimonial-review-card")).toHaveLength(5);
-    expect(container.querySelectorAll("blockquote")).toHaveLength(5);
-    expect(screen.getByText(/Ethan Miller/)).toBeInTheDocument();
-    expect(screen.getByText(/Olivia Carter/)).toBeInTheDocument();
-    expect(screen.getByText(/Daniel Brooks/)).toBeInTheDocument();
-    expect(screen.getByText(/Sophia Bennett/)).toBeInTheDocument();
-    expect(screen.getByText(/Michael Reynolds/)).toBeInTheDocument();
+    expect(container.querySelectorAll(".testimonial-review-card")).toHaveLength(4);
+    expect(container.querySelectorAll("blockquote")).toHaveLength(4);
+    expect(screen.getByText("Mo Cheng")).toBeInTheDocument();
+    expect(screen.getByText("Charles Levine")).toBeInTheDocument();
+    expect(screen.getByText("David")).toBeInTheDocument();
+    expect(screen.getByText("Brent Siemers")).toBeInTheDocument();
+    expect(screen.getByText("Goodcar Map PDX, Teragy Solar")).toBeInTheDocument();
+    expect(screen.getByText("Laketown Mills")).toBeInTheDocument();
+    expect(screen.getByText("Sinupulse")).toBeInTheDocument();
+    expect(screen.getByText("Admios")).toBeInTheDocument();
     expect(container.querySelector("video")).not.toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Previous review" })).toBeVisible();
     expect(screen.getByRole("button", { name: "Next review" })).toBeVisible();

@@ -35,10 +35,10 @@ describe("text review carousel styles", () => {
 
   it("keeps review cards and quote typography compact across breakpoints", () => {
     expect(css).toMatch(
-      /\.testimonial-review-card\s*\{[^}]*min-height:\s*clamp\(17\.5rem,\s*21vw,\s*20rem\);/s,
+      /\.testimonial-review-card\s*\{[^}]*min-height:\s*clamp\(18rem,\s*24vw,\s*22rem\);/s,
     );
     expect(css).toMatch(
-      /\.testimonial-review-card blockquote\s*\{[^}]*font-size:\s*clamp\(1\.15rem,\s*1\.35vw,\s*1\.45rem\);[^}]*font-weight:\s*500;[^}]*line-height:\s*1\.4;/s,
+      /\.testimonial-review-card blockquote\s*\{[^}]*font-size:\s*clamp\(1\.125rem,\s*1\.4vw,\s*1\.35rem\);[^}]*font-weight:\s*500;[^}]*line-height:\s*1\.4;/s,
     );
     expect(css).toMatch(
       /\.testimonial-review-card__client\s*\{[^}]*margin-top:\s*clamp\(0\.9rem,\s*1\.5vw,\s*1\.25rem\);[^}]*font-size:\s*0\.875rem;[^}]*font-weight:\s*600;/s,

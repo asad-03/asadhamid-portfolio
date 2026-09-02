@@ -9,12 +9,12 @@ import { ArrowDownIcon } from "@/components/icons";
 import { useMotionContext } from "@/components/motion/motion-provider";
 import { RevealText } from "@/components/motion/reveal-text";
 import { useTestimonialMotion } from "@/hooks/use-testimonial-motion";
-import { siteContent, type TestimonialReview } from "@/lib/content";
+import { siteContent, type Testimonial } from "@/lib/content";
 
 export function TestimonialCarousel({
   testimonials,
 }: {
-  testimonials: readonly TestimonialReview[];
+  testimonials: readonly Testimonial[];
 }) {
   const { reducedMotion } = useMotionContext();
   const rootRef = useRef<HTMLDivElement>(null);
@@ -99,7 +99,8 @@ export function TestimonialCarousel({
             >
               <blockquote>{testimonial.quote}</blockquote>
               <p className="testimonial-review-card__client">
-                — {testimonial.client}
+                <span>{testimonial.name}</span>
+                <span>{testimonial.company}</span>
               </p>
             </article>
           </SwiperSlide>

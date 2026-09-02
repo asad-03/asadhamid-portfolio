@@ -13,23 +13,32 @@ vi.mock("@/components/motion/reveal-text", () => ({
 afterEach(cleanup);
 
 describe("Services", () => {
-  it("renders four ordered content-driven service rows", () => {
+  it("renders five ordered content-driven service rows", () => {
     const { container } = render(<Services />);
     const rows = Array.from(container.querySelectorAll<HTMLElement>(".service"));
 
-    expect(rows).toHaveLength(4);
+    expect(rows).toHaveLength(5);
     expect(rows.map((row) => within(row).getByRole("heading", { level: 3 }).textContent)).toEqual([
       "Agency Development Support (White-Label)",
       "Shopify Development",
       "WordPress & WooCommerce",
       "Webflow Development",
+      "Made-to-Order & Configurator Builds",
     ]);
     expect(rows.map((row) => row.querySelector(".service__number")?.textContent)).toEqual([
       "01",
       "02",
       "03",
       "04",
+      "05",
     ]);
+  });
+
+  it("renders the approved configurator capabilities as semantic list content", () => {
+    render(<Services />);
+    const row = screen.getByRole("heading", { name: "Made-to-Order & Configurator Builds" }).closest(".service");
+
+    expect(within(row as HTMLElement).getAllByRole("listitem").map((item) => item.textContent)).toEqual(["Configurators", "Pricing logic", "Option sets", "Cart & checkout", "Mobile"]);
   });
 
   it("renders every Webflow capability as semantic list content", () => {

@@ -5,6 +5,7 @@ import { Agencies } from "@/components/agencies";
 import { Contact } from "@/components/contact";
 import { Process } from "@/components/process";
 import { Services } from "@/components/services";
+import { Specialism } from "@/components/specialism";
 
 const mocks = vi.hoisted(() => {
   let capabilities = {
@@ -132,7 +133,7 @@ describe("grouped section choreography", () => {
     const { container } = render(<Services />);
     const targets = Array.from(container.querySelectorAll(".service"));
 
-    expect(targets).toHaveLength(4);
+    expect(targets).toHaveLength(5);
 
     await waitFor(() =>
       expect(mocks.ScrollTrigger.create).toHaveBeenCalledTimes(1),
@@ -143,6 +144,26 @@ describe("grouped section choreography", () => {
       expect.objectContaining({ y: 0, autoAlpha: 1, stagger: expect.any(Number) }),
       expect.anything(),
     );
+  });
+
+  it("gives Specialism one once-only timeline and leaves it visible for reduced motion", async () => {
+    const { container } = render(<Specialism />);
+    const root = container.querySelector(".specialism");
+    const rows = Array.from(container.querySelectorAll(".specialism__row"));
+
+    await waitFor(() => expect(mocks.ScrollTrigger.create).toHaveBeenCalledTimes(1));
+
+    expect(rows).toHaveLength(8);
+    expect(mocks.ScrollTrigger.create).toHaveBeenCalledWith(expect.objectContaining({
+      trigger: root,
+      start: "top 82%",
+      once: true,
+    }));
+
+    mocks.setCapabilities({ ...mocks.capabilities, reducedMotion: true });
+    const reduced = render(<Specialism />);
+    await Promise.resolve();
+    expect(reduced.container.querySelector("[style*='opacity: 0']")).toBeNull();
   });
 
   it("owns the complete Process sequence with one timeline and one once-only trigger", async () => {

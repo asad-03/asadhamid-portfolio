@@ -28,6 +28,10 @@ export const metadata: Metadata = {
     siteName: siteContent.metadata.siteName,
     type: "website",
   },
+  twitter: {
+    title: siteContent.metadata.title,
+    description: siteContent.metadata.description,
+  },
 };
 
 export const viewport: Viewport = {

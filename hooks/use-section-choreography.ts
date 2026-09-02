@@ -4,7 +4,7 @@ import { useEffect, type RefObject } from "react";
 import { useMotionContext } from "@/components/motion/motion-provider";
 import { loadGsap } from "@/lib/animation/gsap";
 
-export type SectionChoreography = "services" | "process" | "about" | "contact";
+export type SectionChoreography = "services" | "specialism" | "process" | "about" | "contact";
 
 type GsapTimeline = ReturnType<
   Awaited<ReturnType<typeof loadGsap>>["gsap"]["timeline"]
@@ -46,6 +46,34 @@ export function useSectionChoreography(
               },
               0,
             );
+          } else if (variant === "specialism") {
+            const eyebrow = root.querySelector(".specialism__eyebrow");
+            const heading = root.querySelector(".reveal-text");
+            const intro = Array.from(root.querySelectorAll(".specialism__copy p"));
+            const rows = Array.from(root.querySelectorAll(".specialism__row"));
+            const footnote = root.querySelector(".specialism__footnote");
+            const textOffset = coarsePointer ? 10 : 18;
+
+            timeline.fromTo(
+              [eyebrow, heading, ...intro].filter((element): element is Element => element !== null),
+              { y: textOffset, autoAlpha: 0 },
+              { y: 0, autoAlpha: 1, duration: 0.56, stagger: 0.08, ease: "power3.out" },
+              0,
+            );
+            timeline.fromTo(
+              rows,
+              { y: coarsePointer ? 10 : 18, autoAlpha: 0 },
+              { y: 0, autoAlpha: 1, duration: 0.52, stagger: 0.065, ease: "power3.out" },
+              0.22,
+            );
+            if (footnote) {
+              timeline.fromTo(
+                footnote,
+                { y: textOffset, autoAlpha: 0 },
+                { y: 0, autoAlpha: 1, duration: 0.5, ease: "power3.out" },
+                0.72,
+              );
+            }
           } else if (variant === "process") {
             const eyebrow = root.querySelector(".process__eyebrow");
             const headlineLines = Array.from(
@@ -241,7 +269,7 @@ export function useSectionChoreography(
       .catch(() => {
         root
           .querySelectorAll<HTMLElement>(
-            ".reveal, .section-kicker, .about__headline, .about__supporting, .about__portrait-frame, .about__portrait, .about__body, .about__stat, .contact__footer, .process__eyebrow, .process__headline-line, .process-stage__number, .process-stage__title, .process-stage__description",
+            ".reveal, .section-kicker, .specialism__copy p, .specialism__row, .specialism__footnote, .about__headline, .about__supporting, .about__portrait-frame, .about__portrait, .about__body, .about__stat, .contact__footer, .process__eyebrow, .process__headline-line, .process-stage__number, .process-stage__title, .process-stage__description",
           )
           .forEach((element) => {
             element.style.removeProperty("clip-path");

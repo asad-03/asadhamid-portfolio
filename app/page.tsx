@@ -10,6 +10,7 @@ import { PageLoader } from "@/components/motion/page-loader";
 import { Process } from "@/components/process";
 import { Projects } from "@/components/projects";
 import { Services } from "@/components/services";
+import { Specialism } from "@/components/specialism";
 import { SiteHeader } from "@/components/site-header";
 import { Testimonials } from "@/components/testimonials";
 import { siteContent } from "@/lib/content";
@@ -25,6 +26,7 @@ export default function HomePage() {
         <Hero />
         <Marquee items={siteContent.technologies} className="credibility-marquee" speed={24} />
         <Projects />
+        <Specialism />
         <Agencies />
         <Services />
         <Process />

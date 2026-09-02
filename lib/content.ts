@@ -40,10 +40,17 @@ export type ProcessStep = {
   description: string;
 };
 
-export type TestimonialReview = {
+export type SpecialismItem = {
+  name: string;
+  description: string;
+  image?: string | null;
+};
+
+export type Testimonial = {
   id: string;
-  quote: string;
-  client: string;
+  name: string;
+  company: string;
+  quote: string | null;
 };
 
 export type Stat = {
@@ -94,6 +101,7 @@ export const siteContent = {
     "Figma to Code",
     "CRO",
     "Performance",
+    "Configurators",
     "White-Label Delivery",
   ],
   projectsIntro: {
@@ -176,6 +184,25 @@ export const siteContent = {
       accent: "#ffc36e",
     },
   ] satisfies Project[],
+  specialism: {
+    eyebrow: "SPECIALISM",
+    heading: "When the price depends on the choices.",
+    intro: [
+      "Made-to-order products don't have a price until the customer has made five or six decisions. Size, material, shape, finish, quantity — each one moves the number, and the maths has to hold up on a phone, in the cart, and at checkout.",
+      "That logic is where most configurator builds fall over. It's the work I do most often.",
+    ],
+    items: [
+      { name: "Sticker Shuttle", description: "Pricing calculator for custom die-cut and vinyl" },
+      { name: "Sticker Bull", description: "Calculator with horizontal option scrolling on mobile" },
+      { name: "Spectra Prints", description: "Configurator pricing and quantity breaks" },
+      { name: "LogoJet", description: "Configured product pricing for direct-to-substrate printing" },
+      { name: "Specialty Engraving", description: "Engraving options, sizes and setup pricing" },
+      { name: "American Awards & Promotions", description: "Awards configurator with per-option pricing" },
+      { name: "Pearl Nano", description: "Product configuration and checkout pricing" },
+      { name: "Otto Tiles & Design", description: "Trade pricing enforced at checkout across three territories" },
+    ] as readonly SpecialismItem[],
+    footnote: "Eight builds, same underlying problem: the price has to be right before the customer has to ask for it.",
+  },
   agencies: {
     eyebrow: "HOW I WORK WITH AGENCIES",
     heading: "Your build team, under your brand.",
@@ -243,6 +270,13 @@ export const siteContent = {
         "Polished Webflow builds with responsive layouts, smooth GSAP interactions, and clean CMS structures for brands that want a modern, animated feel.",
       capabilities: ["Webflow", "CMS", "GSAP", "Interactions", "Responsive"],
     },
+    {
+      number: "05",
+      title: "Made-to-Order & Configurator Builds",
+      description:
+        "Pricing and configuration logic for products that are built to order — size, material, finish and quantity interacting correctly, on mobile as well as desktop.",
+      capabilities: ["Configurators", "Pricing logic", "Option sets", "Cart & checkout", "Mobile"],
+    },
   ] satisfies Service[],
   processIntro: {
     eyebrow: "THE WORKING RHYTHM",
@@ -282,34 +316,32 @@ export const siteContent = {
     {
       id: "client-01",
       quote:
-        "Asad took our Shopify design and turned it into a fast, polished storefront without losing the details that mattered. The build was clean, responsive, and easy for our team to manage after launch.",
-      client: "Ethan Miller",
+        "Asad took our website from a rough idea to something that actually felt like our brand. He was able to work with our existing content, improve the overall structure, and make everything feel much more polished. I especially appreciated how quickly he understood what we were trying to achieve without needing everything spelled out.",
+      name: "Mo Cheng",
+      company: "Goodcar Map PDX, Teragy Solar",
     },
     {
       id: "client-02",
       quote:
-        "We worked with Asad across landing pages, conversion improvements, and campaign updates. He understood both the development side and what the marketing team actually needed.",
-      client: "Olivia Carter",
+        "We’ve worked with a number of developers over the years, and Asad stands out for being dependable and easy to work with. He didn’t just follow instructions — he caught issues, suggested better solutions, and kept things moving. The finished site was professional, functional, and exactly what we needed.",
+      name: "Charles Levine",
+      company: "Laketown Mills",
     },
     {
       id: "client-03",
       quote:
-        "Our WordPress site needed to do more than look good — it needed to generate leads. Asad improved the user journey, form experience, mobile layout, and overall reliability of the site.",
-      client: "Daniel Brooks",
+        "I had a very good experience working with Asad. He was patient with all my feedback and revisions and never made the process feel difficult. The attention to detail was impressive, especially when it came to making sure the site looked right across different screen sizes. I’m very happy with the final result.",
+      name: "David",
+      company: "Sinupulse",
     },
     {
       id: "client-04",
       quote:
-        "The Webflow build came out polished and responsive, with animations that feel smooth and intentional. The interactions added personality without making the site feel heavy or difficult to use.",
-      client: "Sophia Bennett",
+        "Asad was great to work with from start to finish. He understood the technical requirements quickly, communicated clearly, and was able to take care of the details without a lot of back and forth. The quality of the work was excellent, and I’d be happy to work with him again.",
+      name: "Brent Siemers",
+      company: "Admios",
     },
-    {
-      id: "client-05",
-      quote:
-        "What stood out most was how easy Asad was to work with. Changes were handled quickly, communication stayed clear, and we always knew what was happening with the project.",
-      client: "Michael Reynolds",
-    },
-  ] satisfies TestimonialReview[],
+  ] satisfies Testimonial[],
   about: {
     eyebrow: "ABOUT",
     primary:
@@ -338,7 +370,7 @@ export const siteContent = {
   metadata: {
     title: "Asad Hamid — Shopify · WordPress · Webflow Developer",
     description:
-      "White-label Shopify, WordPress, and Webflow development for agencies and brands that need accurate builds and dependable delivery.",
+      "White-label Shopify, WordPress, and Webflow development for agencies and brands — including pricing and configurator builds for made-to-order products.",
     url: "https://asadhamid.co",
     siteName: "Asad Hamid",
   },

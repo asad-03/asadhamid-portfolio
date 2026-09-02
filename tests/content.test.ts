@@ -31,6 +31,7 @@ describe("agency-first siteContent", () => {
       "Figma to Code",
       "CRO",
       "Performance",
+      "Configurators",
       "White-Label Delivery",
     ]);
   });
@@ -111,12 +112,13 @@ describe("agency-first siteContent", () => {
     ]);
   });
 
-  it("defines four services in the approved agency-first order and exact capabilities", () => {
+  it("defines five services in the approved agency-first order and exact capabilities", () => {
     expect(siteContent.services.map(({ number, title, capabilities }) => ({ number, title, capabilities }))).toEqual([
       { number: "01", title: "Agency Development Support (White-Label)", capabilities: ["Figma to Code", "QA", "Retainers", "Overflow", "Documentation"] },
       { number: "02", title: "Shopify Development", capabilities: ["Liquid", "Shopify Plus", "Theme 2.0", "CRO", "App integrations"] },
       { number: "03", title: "WordPress & WooCommerce", capabilities: ["Custom themes", "ACF", "WooCommerce", "PHP", "Performance"] },
       { number: "04", title: "Webflow Development", capabilities: ["Webflow", "CMS", "GSAP", "Interactions", "Responsive"] },
+      { number: "05", title: "Made-to-Order & Configurator Builds", capabilities: ["Configurators", "Pricing logic", "Option sets", "Cart & checkout", "Mobile"] },
     ]);
   });
 
@@ -132,28 +134,27 @@ describe("agency-first siteContent", () => {
     expect(siteContent.testimonials).toEqual([
       {
         id: "client-01",
-        quote: "Asad took our Shopify design and turned it into a fast, polished storefront without losing the details that mattered. The build was clean, responsive, and easy for our team to manage after launch.",
-        client: "Ethan Miller",
+        quote: "Asad took our website from a rough idea to something that actually felt like our brand. He was able to work with our existing content, improve the overall structure, and make everything feel much more polished. I especially appreciated how quickly he understood what we were trying to achieve without needing everything spelled out.",
+        name: "Mo Cheng",
+        company: "Goodcar Map PDX, Teragy Solar",
       },
       {
         id: "client-02",
-        quote: "We worked with Asad across landing pages, conversion improvements, and campaign updates. He understood both the development side and what the marketing team actually needed.",
-        client: "Olivia Carter",
+        quote: "We’ve worked with a number of developers over the years, and Asad stands out for being dependable and easy to work with. He didn’t just follow instructions — he caught issues, suggested better solutions, and kept things moving. The finished site was professional, functional, and exactly what we needed.",
+        name: "Charles Levine",
+        company: "Laketown Mills",
       },
       {
         id: "client-03",
-        quote: "Our WordPress site needed to do more than look good — it needed to generate leads. Asad improved the user journey, form experience, mobile layout, and overall reliability of the site.",
-        client: "Daniel Brooks",
+        quote: "I had a very good experience working with Asad. He was patient with all my feedback and revisions and never made the process feel difficult. The attention to detail was impressive, especially when it came to making sure the site looked right across different screen sizes. I’m very happy with the final result.",
+        name: "David",
+        company: "Sinupulse",
       },
       {
         id: "client-04",
-        quote: "The Webflow build came out polished and responsive, with animations that feel smooth and intentional. The interactions added personality without making the site feel heavy or difficult to use.",
-        client: "Sophia Bennett",
-      },
-      {
-        id: "client-05",
-        quote: "What stood out most was how easy Asad was to work with. Changes were handled quickly, communication stayed clear, and we always knew what was happening with the project.",
-        client: "Michael Reynolds",
+        quote: "Asad was great to work with from start to finish. He understood the technical requirements quickly, communicated clearly, and was able to take care of the details without a lot of back and forth. The quality of the work was excellent, and I’d be happy to work with him again.",
+        name: "Brent Siemers",
+        company: "Admios",
       },
     ]);
     expect(siteContent.about.primary).toBe("Good development gets out of the way — the site is quick, the team can run it, and the customer never has to guess what's next.");
