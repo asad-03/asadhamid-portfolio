@@ -2867,7 +2867,7 @@ html[data-custom-cursor="true"] [contenteditable]:not([contenteditable="false"])
   color: rgba(245, 240, 232, 0.78);
 }
 
-.page-section__body a:not(.button):not(.text-link) {
+.page-section__body > p a {
   border-bottom: 1px solid currentColor;
   font-weight: 700;
 }
@@ -3205,4 +3205,32 @@ html[data-custom-cursor="true"] [contenteditable]:not([contenteditable="false"])
   .page-section__grid {
     grid-template-columns: 1fr;
   }
+}
+
+.page-hero__actions {
+  align-items: center;
+}
+
+.page-section--ink .bullet-list li {
+  color: rgba(245, 240, 232, 0.82);
+}
+
+.page-section--ink .bullet-list li::before {
+  background: #e7a9be;
+}
+
+.page-section--ink .info-card__meta {
+  color: #e7a9be;
+}
+
+.page-section--ink .info-card h3 a:hover {
+  color: #e7a9be;
+}
+
+.info-card h3 a {
+  border-bottom: 1px solid transparent;
+}
+
+.info-card h3 a:hover {
+  border-bottom-color: currentColor;
 }

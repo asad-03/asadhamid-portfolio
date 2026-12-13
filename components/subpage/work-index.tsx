@@ -54,7 +54,7 @@ export function WorkIndex({
                 </div>
                 <div className="work-card__body">
                   <span className="work-card__platform">
-                    {project.platform} · {project.scope.join(" · ")}
+                    {[...new Set([project.platform, ...project.scope])].join(" · ")}
                   </span>
                   <h2>{caseStudy ? <a href={caseStudy}>{project.title}</a> : project.title}</h2>
                   <p>{project.summary}</p>
