@@ -3,6 +3,7 @@
 import { FeaturedProject } from "@/components/projects/featured-project";
 import { ProjectHorizontalRail } from "@/components/projects/project-horizontal-rail";
 import { siteContent } from "@/lib/content";
+import { ArrowUpRightIcon } from "@/components/icons";
 
 export function Projects() {
   const [opening, ...remaining] = siteContent.projects;
@@ -17,9 +18,13 @@ export function Projects() {
             <span className="section-kicker">{siteContent.projectsIntro.eyebrow}</span>
             <h2>{siteContent.projectsIntro.heading}</h2>
           </div>
-          <p>
-            {siteContent.projectsIntro.intro}
-          </p>
+          <div>
+            <p>{siteContent.projectsIntro.intro}</p>
+            <a className="text-link read-more" href="/work">
+              All Shopify, WordPress and configurator case studies
+              <ArrowUpRightIcon />
+            </a>
+          </div>
         </div>
 
         <div className="projects__grid">

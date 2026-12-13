@@ -20,7 +20,9 @@ describe("Specialism", () => {
     expect(rows).toHaveLength(8);
     expect(rows.map((row) => within(row as HTMLElement).getByRole("term").textContent)).toEqual(["Sticker Shuttle", "Sticker Bull", "Spectra Prints", "LogoJet", "Specialty Engraving", "American Awards & Promotions", "Pearl Nano", "Otto Tiles & Design"]);
     expect(container.querySelector("dl")).toBeInTheDocument();
-    expect(container.querySelectorAll("a, button")).toHaveLength(0);
+    const links = container.querySelectorAll("a, button");
+    expect(links).toHaveLength(1);
+    expect(links[0]).toHaveAttribute("href", "/shopify-configurator-development");
   });
 
   it("supports optional future imagery without rendering empty image wrappers", () => {

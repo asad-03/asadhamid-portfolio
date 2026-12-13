@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { motion, AnimatePresence } from "motion/react";
 import { siteContent } from "@/lib/content";
 import { buildWhatsAppUrl } from "@/lib/utils";
@@ -22,10 +23,10 @@ export function SiteHeader() {
   return (
     <header className="site-header">
       <div className="site-header__inner">
-        <a className="wordmark" href="#home" aria-label="Asad Hamid home" onClick={() => setOpen(false)}>
+        <Link className="wordmark" href="/" aria-label="Asad Hamid home" onClick={() => setOpen(false)}>
           <span className="wordmark__mark">AH</span>
           <span>{siteContent.identity.name}</span>
-        </a>
+        </Link>
 
         <nav className="site-nav" aria-label="Primary navigation">
           {siteContent.navigation.map((item) => (

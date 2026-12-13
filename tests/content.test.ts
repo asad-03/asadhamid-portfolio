@@ -84,7 +84,7 @@ describe("agency-first siteContent", () => {
       "https://isaak.com.au/",
       "https://amandajeannyc.com/",
       "https://increlex.com/",
-      "https://ottotiles.com/",
+      "/work/otto-tiles",
       "https://aldanamerican.com/",
       "https://www.priority1.com/",
     ]);
@@ -184,7 +184,7 @@ describe("agency-first siteContent", () => {
     for (const projectRecord of siteContent.projects) {
       const project: Project = projectRecord;
       expect(project.scope).toHaveLength(3);
-      expect(project.linkType).toBe("external");
+      expect(project.linkType).toBe(project.href?.startsWith("/") ? "internal" : "external");
       expect(project).not.toHaveProperty("outcome");
       expect(project).not.toHaveProperty("result");
     }

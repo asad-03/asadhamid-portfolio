@@ -66,10 +66,10 @@ export const siteContent = {
     portrait: "/asad-hamid-portrait.webp",
   },
   navigation: [
-    { label: "Work", href: "#work" },
-    { label: "Services", href: "#services" },
-    { label: "About", href: "#about" },
-    { label: "Testimonials", href: "#testimonials" },
+    { label: "Work", href: "/work" },
+    { label: "For agencies", href: "/white-label-development" },
+    { label: "Configurators", href: "/shopify-configurator-development" },
+    { label: "About", href: "/#about" },
   ],
   contact: {
     phoneDisplay: "+92 334 4029197",
@@ -155,8 +155,8 @@ export const siteContent = {
       summary:
         "A design-led Shopify build for a specialist tile brand, pairing a custom storefront with tailored app functionality and purchase journeys tuned for conversion.",
       image: "/projects/project-04.webp",
-      href: "https://ottotiles.com/",
-      linkType: "external",
+      href: "/work/otto-tiles",
+      linkType: "internal",
       accent: "#d4ccff",
     },
     {

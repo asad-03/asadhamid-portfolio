@@ -5,6 +5,7 @@ import Image from "next/image";
 import { RevealText } from "@/components/motion/reveal-text";
 import { useSectionChoreography } from "@/hooks/use-section-choreography";
 import { siteContent } from "@/lib/content";
+import { ArrowUpRightIcon } from "@/components/icons";
 
 export function Specialism() {
   const rootRef = useRef<HTMLElement>(null);
@@ -32,6 +33,10 @@ export function Specialism() {
           ))}
         </dl>
         <p className="specialism__footnote">{siteContent.specialism.footnote}</p>
+        <a className="text-link read-more" href="/shopify-configurator-development">
+          Custom Shopify configurators and pricing calculators
+          <ArrowUpRightIcon />
+        </a>
       </div>
     </section>
   );

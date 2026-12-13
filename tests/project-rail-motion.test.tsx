@@ -161,8 +161,12 @@ describe("Projects 2–5 horizontal rail", () => {
         name: `View ${project.title} project`,
       });
       expect(link).toHaveAttribute("href", project.href);
-      expect(link).toHaveAttribute("target", "_blank");
-      expect(link).toHaveAttribute("rel", "noopener noreferrer");
+      if (project.linkType === "internal") {
+        expect(link).not.toHaveAttribute("target");
+      } else {
+        expect(link).toHaveAttribute("target", "_blank");
+        expect(link).toHaveAttribute("rel", "noopener noreferrer");
+      }
     });
   });
 

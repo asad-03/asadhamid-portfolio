@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import { useAgencyMotion } from "@/hooks/use-agency-motion";
 import { siteContent } from "@/lib/content";
+import { ArrowUpRightIcon } from "@/components/icons";
 
 export function Agencies() {
   const rootRef = useRef<HTMLElement>(null);
@@ -47,6 +48,10 @@ export function Agencies() {
             </li>
           ))}
         </ol>
+        <a className="text-link text-link--light read-more" href="/white-label-development">
+          How white-label development works with me
+          <ArrowUpRightIcon />
+        </a>
       </div>
     </section>
   );
