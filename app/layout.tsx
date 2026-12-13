@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Manrope } from "next/font/google";
 import "./globals.css";
 import { siteContent } from "@/lib/content";
+import { ogImage, siteUrl } from "@/lib/site";
 
 const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
@@ -20,17 +21,22 @@ const manrope = Manrope({
 export const metadata: Metadata = {
   title: siteContent.metadata.title,
   description: siteContent.metadata.description,
-  metadataBase: new URL("https://asadhamid.co"),
+  metadataBase: new URL(siteUrl),
+  alternates: { canonical: "/" },
   openGraph: {
     title: siteContent.metadata.title,
     description: siteContent.metadata.description,
     url: siteContent.metadata.url,
     siteName: siteContent.metadata.siteName,
     type: "website",
+    locale: "en_US",
+    images: [ogImage],
   },
   twitter: {
+    card: "summary_large_image",
     title: siteContent.metadata.title,
     description: siteContent.metadata.description,
+    images: [ogImage],
   },
 };
 

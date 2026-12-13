@@ -63,7 +63,7 @@ export const siteContent = {
     name: "Asad Hamid",
     role: "Shopify · WordPress · Webflow Developer",
     location: "Available worldwide",
-    portrait: "/asad-potrait.png",
+    portrait: "/asad-hamid-portrait.webp",
   },
   navigation: [
     { label: "Work", href: "#work" },
@@ -368,10 +368,10 @@ export const siteContent = {
     copyright: "© 2026",
   },
   metadata: {
-    title: "Asad Hamid — Shopify · WordPress · Webflow Developer",
+    title: "White-Label Shopify & WordPress Developer for Agencies – Asad Hamid",
     description:
-      "White-label Shopify, WordPress, and Webflow development for agencies and brands — including pricing and configurator builds for made-to-order products.",
-    url: "https://asadhamid.co",
+      "Your agency keeps the client. I build the site: white-label Shopify, WordPress and Webflow development, plus custom pricing calculators and product configurators.",
+    url: "https://www.asadhamid.co",
     siteName: "Asad Hamid",
   },
 } as const;

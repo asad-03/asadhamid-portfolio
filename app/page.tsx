@@ -14,10 +14,15 @@ import { Specialism } from "@/components/specialism";
 import { SiteHeader } from "@/components/site-header";
 import { Testimonials } from "@/components/testimonials";
 import { siteContent } from "@/lib/content";
+import { homepageJsonLd } from "@/lib/site";
 
 export default function HomePage() {
   return (
     <MotionProvider>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(homepageJsonLd()).replace(/</g, "\\u003c") }}
+      />
       <LayoutReadiness />
       <PageLoader />
       <CustomCursor />

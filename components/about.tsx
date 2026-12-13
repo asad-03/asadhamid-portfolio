@@ -30,7 +30,7 @@ export function About() {
                 <span className="about__frame-orbit about__frame-orbit--two" />
               </div>
               <MediaFallback
-                src="/asad-potrait.png"
+                src="/asad-hamid-portrait.webp"
                 fallbackSrc="/placeholders/portrait.svg"
                 alt="Portrait of Asad Hamid"
                 className="about__portrait"
