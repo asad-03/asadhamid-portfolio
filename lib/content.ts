@@ -27,6 +27,11 @@ export type AgencyPillar = {
   description: string;
 };
 
+export type NavLink = { label: string; href: string };
+
+/** A top-level nav entry: a direct link, or a group of links shown as a menu. */
+export type NavItem = NavLink | { label: string; children: readonly NavLink[] };
+
 export type Service = {
   number: string;
   title: string;
@@ -68,11 +73,19 @@ export const siteContent = {
     portrait: "/asad-hamid-portrait.webp",
   },
   navigation: [
+    {
+      label: "Services",
+      children: [
+        { label: "White-label for agencies", href: "/white-label-development" },
+        { label: "Shopify development", href: "/shopify-development" },
+        { label: "WordPress & WooCommerce", href: "/wordpress-woocommerce-development" },
+        { label: "Shopify configurators", href: "/shopify-configurator-development" },
+      ],
+    },
     { label: "Work", href: "/work" },
-    { label: "For agencies", href: "/white-label-development" },
-    { label: "Configurators", href: "/shopify-configurator-development" },
     { label: "About", href: "/about" },
-  ],
+    { label: "Contact", href: "/contact" },
+  ] as readonly NavItem[],
   contact: {
     phoneDisplay: "+92 334 4029197",
     whatsappPhone: "923344029197",

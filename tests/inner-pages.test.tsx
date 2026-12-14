@@ -74,11 +74,17 @@ describe("inner pages", () => {
   });
 
   it("points the main navigation at real pages", () => {
-    expect(siteContent.navigation.map((item) => item.href)).toEqual([
-      "/work",
+    const hrefs = siteContent.navigation.flatMap((item) =>
+      "children" in item ? item.children.map((link) => link.href) : [item.href],
+    );
+    expect(hrefs).toEqual([
       "/white-label-development",
+      "/shopify-development",
+      "/wordpress-woocommerce-development",
       "/shopify-configurator-development",
+      "/work",
       "/about",
+      "/contact",
     ]);
   });
 
