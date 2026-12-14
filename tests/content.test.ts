@@ -81,7 +81,7 @@ describe("agency-first siteContent", () => {
       },
     ]);
     expect(siteContent.projects.map((project) => project.href)).toEqual([
-      "https://isaak.com.au/",
+      "/work/isaak",
       "https://amandajeannyc.com/",
       "https://increlex.com/",
       "/work/otto-tiles",

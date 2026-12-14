@@ -134,8 +134,8 @@ export const siteContent = {
       summary:
         "A conversion-first Shopify storefront for an Australian furniture brand, built to make a deep catalogue of bedroom and living products easy to browse, compare, and buy.",
       image: "/projects/project-01.webp",
-      href: "https://isaak.com.au/",
-      linkType: "external",
+      href: "/work/isaak",
+      linkType: "internal",
       accent: "#d6ff49",
     },
     {

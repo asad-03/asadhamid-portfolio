@@ -134,7 +134,7 @@ describe("opening project cinematic feature", () => {
     expect(mocks.loadGsap).not.toHaveBeenCalled();
   });
 
-  it("preserves Project 1 content, media, scopes, and safe external link", () => {
+  it("preserves Project 1 content, media, scopes, and internal case study link", () => {
     const project = siteContent.projects[0];
     const { container } = render(<Projects />);
     const opening = container.querySelector(".featured-project--opening");
@@ -153,9 +153,8 @@ describe("opening project cinematic feature", () => {
     const link = within(opening as HTMLElement).getByRole("link", {
       name: `View ${project.title} project`,
     });
-    expect(link).toHaveAttribute("href", project.href);
-    expect(link).toHaveAttribute("target", "_blank");
-    expect(link).toHaveAttribute("rel", "noopener noreferrer");
+    expect(link).toHaveAttribute("href", "/work/isaak");
+    expect(link).not.toHaveAttribute("target");
   });
 
   it("keeps both featured projects GSAP-owned without changing the paired project ownership", () => {
