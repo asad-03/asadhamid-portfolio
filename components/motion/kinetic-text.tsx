@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { Fragment, useRef } from "react";
 import { useKineticText } from "@/hooks/use-kinetic-text";
 import { cn } from "@/lib/utils";
 
@@ -37,19 +37,22 @@ export function KineticText({
     >
       <span className="kinetic-text__visual" aria-hidden="true">
         {lines.map((line, index) => (
-          <span
-            className={cn("kinetic-text__mask", lineMaskClassName)}
-            key={line}
-          >
-            <span
-              className={cn(
-                "kinetic-text__line",
-                getLineClassName?.(index),
-              )}
-            >
-              {line}
+          <Fragment key={line}>
+            {/* A plain space between lines, so the heading's text reads as words
+                for search engines and copy-paste. Line masks are blocks, so it
+                takes no room on screen. */}
+            {index > 0 ? " " : null}
+            <span className={cn("kinetic-text__mask", lineMaskClassName)}>
+              <span
+                className={cn(
+                  "kinetic-text__line",
+                  getLineClassName?.(index),
+                )}
+              >
+                {line}
+              </span>
             </span>
-          </span>
+          </Fragment>
         ))}
       </span>
     </Tag>

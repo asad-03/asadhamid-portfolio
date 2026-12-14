@@ -197,7 +197,7 @@ describe("GSAP hero motion", () => {
     const { getByRole } = await renderHero();
 
     expect(getByRole("heading", { level: 1 })).toHaveTextContent(
-      siteContent.hero.headline.join(""),
+      siteContent.hero.headline.join(" "),
     );
     const whatsapp = getByRole("link", { name: "WhatsApp Asad" });
     const email = getByRole("link", { name: "Email Asad" });
