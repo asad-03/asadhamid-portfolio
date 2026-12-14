@@ -1,6 +1,8 @@
 "use client";
 
 import { useRef } from "react";
+import Link from "next/link";
+import { ArrowUpRightIcon } from "@/components/icons";
 import { siteContent } from "@/lib/content";
 import { RevealText } from "@/components/motion/reveal-text";
 import { Reveal } from "@/components/reveal";
@@ -28,7 +30,16 @@ export function Services() {
             <Reveal className="service" key={service.number}>
               <span className="service__number">{service.number}</span>
               <div className="service__body">
-                <h3>{service.title}</h3>
+                <h3>
+                  {service.href ? (
+                    <Link className="service__link" href={service.href}>
+                      {service.title}
+                      <ArrowUpRightIcon />
+                    </Link>
+                  ) : (
+                    service.title
+                  )}
+                </h3>
                 <p>{service.description}</p>
                 <ul>
                   {service.capabilities.map((capability) => (

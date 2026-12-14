@@ -32,6 +32,8 @@ export type Service = {
   title: string;
   description: string;
   capabilities: readonly string[];
+  /** Inner page for this service, when it has one. */
+  href?: string;
 };
 
 export type ProcessStep = {
@@ -69,7 +71,7 @@ export const siteContent = {
     { label: "Work", href: "/work" },
     { label: "For agencies", href: "/white-label-development" },
     { label: "Configurators", href: "/shopify-configurator-development" },
-    { label: "About", href: "/#about" },
+    { label: "About", href: "/about" },
   ],
   contact: {
     phoneDisplay: "+92 334 4029197",
@@ -245,6 +247,7 @@ export const siteContent = {
     {
       number: "01",
       title: "Agency Development Support (White-Label)",
+      href: "/white-label-development",
       description:
         "Dependable behind-the-scenes delivery for agencies: pixel-accurate builds, clean handoffs, retainers, and overflow capacity when your pipeline outruns your team.",
       capabilities: ["Figma to Code", "QA", "Retainers", "Overflow", "Documentation"],
@@ -252,6 +255,7 @@ export const siteContent = {
     {
       number: "02",
       title: "Shopify Development",
+      href: "/shopify-development",
       description:
         "Custom themes, section systems, product experiences, app integrations, speed work, and ongoing storefront support.",
       capabilities: ["Liquid", "Shopify Plus", "Theme 2.0", "CRO", "App integrations"],
@@ -259,6 +263,7 @@ export const siteContent = {
     {
       number: "03",
       title: "WordPress & WooCommerce",
+      href: "/wordpress-woocommerce-development",
       description:
         "Purpose-built WordPress with tidy CMS architecture, custom fields, WooCommerce, and performance-first front ends.",
       capabilities: ["Custom themes", "ACF", "WooCommerce", "PHP", "Performance"],
@@ -273,6 +278,7 @@ export const siteContent = {
     {
       number: "05",
       title: "Made-to-Order & Configurator Builds",
+      href: "/shopify-configurator-development",
       description:
         "Pricing and configuration logic for products that are built to order — size, material, finish and quantity interacting correctly, on mobile as well as desktop.",
       capabilities: ["Configurators", "Pricing logic", "Option sets", "Cart & checkout", "Mobile"],

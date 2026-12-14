@@ -9,6 +9,16 @@ import { Magnetic } from "@/components/motion/magnetic";
 import { Reveal } from "@/components/reveal";
 import { useSectionChoreography } from "@/hooks/use-section-choreography";
 
+const footerPages = [
+  { label: "White-label development", href: "/white-label-development" },
+  { label: "Shopify development", href: "/shopify-development" },
+  { label: "WordPress & WooCommerce", href: "/wordpress-woocommerce-development" },
+  { label: "Shopify configurators", href: "/shopify-configurator-development" },
+  { label: "Work", href: "/work" },
+  { label: "About", href: "/about" },
+  { label: "Contact", href: "/contact" },
+];
+
 export function Contact() {
   const rootRef = useRef<HTMLElement>(null);
   useSectionChoreography(rootRef, "contact");
@@ -112,6 +122,13 @@ export function Contact() {
             <span>{siteContent.footer.copyright}</span>
           </div>
         </div>
+        <nav className="contact__pages" aria-label="Site pages">
+          {footerPages.map((page) => (
+            <a key={page.href} href={page.href}>
+              {page.label}
+            </a>
+          ))}
+        </nav>
       </div>
     </footer>
   );

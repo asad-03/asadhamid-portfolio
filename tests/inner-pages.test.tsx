@@ -33,9 +33,29 @@ const pages = [
     load: () => import("@/app/work/otto-tiles/page"),
     title: "Otto Tiles Case Study: Shopify Trade Accounts & Pricing",
   },
+  {
+    path: "/shopify-development",
+    load: () => import("@/app/shopify-development/page"),
+    title: "Shopify Developer for Agencies & Brands – Custom Themes, Speed, CRO",
+  },
+  {
+    path: "/wordpress-woocommerce-development",
+    load: () => import("@/app/wordpress-woocommerce-development/page"),
+    title: "White-Label WordPress & WooCommerce Development",
+  },
+  {
+    path: "/about",
+    load: () => import("@/app/about/page"),
+    title: "About Asad Hamid – Shopify & WordPress Developer in Lahore",
+  },
+  {
+    path: "/contact",
+    load: () => import("@/app/contact/page"),
+    title: "Contact Asad Hamid – Send a Shopify or WordPress Brief",
+  },
 ];
 
-describe("stage 2 pages", () => {
+describe("inner pages", () => {
   it.each(pages)("$path has its own title, canonical and share card", async ({ path, load, title }) => {
     const { metadata } = await load();
     expect(metadata.title).toEqual({ absolute: title });
@@ -58,7 +78,7 @@ describe("stage 2 pages", () => {
       "/work",
       "/white-label-development",
       "/shopify-configurator-development",
-      "/#about",
+      "/about",
     ]);
   });
 
@@ -88,5 +108,34 @@ describe("work index", () => {
     const shopifyCount = siteContent.projects.filter((project) => project.platform === "Shopify").length;
     expect(await screen.findAllByRole("listitem")).toHaveLength(shopifyCount);
     expect(shopify).toHaveAttribute("aria-pressed", "true");
+  });
+});
+
+describe("brief form", () => {
+  it("builds a readable message from the brief", async () => {
+    const { briefMessage } = await import("@/components/subpage/brief-form");
+    expect(
+      briefMessage({
+        name: "Sam",
+        company: "Northwind Studio",
+        platform: "Shopify",
+        need: "A custom theme from our Figma file.",
+        timeline: "Within a month",
+      }),
+    ).toBe(
+      "Hi Asad, I'm Sam from Northwind Studio.\nPlatform: Shopify\nTimeline: Within a month\n\nA custom theme from our Figma file.",
+    );
+  });
+});
+
+describe("services link to their pages", () => {
+  it("gives every service except Webflow an inner page", () => {
+    expect(siteContent.services.map((service) => service.href)).toEqual([
+      "/white-label-development",
+      "/shopify-development",
+      "/wordpress-woocommerce-development",
+      undefined,
+      "/shopify-configurator-development",
+    ]);
   });
 });

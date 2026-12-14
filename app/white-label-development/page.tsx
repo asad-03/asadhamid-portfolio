@@ -20,17 +20,16 @@ const handOffs = [
   {
     title: "Shopify builds and themes",
     body: "Custom themes, section systems, app integrations and speed work, built from your designs.",
-    href: "/#services",
+    href: "/shopify-development",
   },
   {
     title: "WordPress and WooCommerce",
     body: "Custom themes with ACF, WooCommerce stores, and HubSpot or form integrations.",
-    href: "/#services",
+    href: "/wordpress-woocommerce-development",
   },
   {
     title: "Webflow",
     body: "Responsive Webflow builds with clean CMS structure and interactions, from your Figma file.",
-    href: "/#services",
   },
   {
     title: "Configurators and pricing calculators",

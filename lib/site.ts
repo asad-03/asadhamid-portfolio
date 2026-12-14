@@ -23,6 +23,10 @@ export const sitePages: readonly SitePage[] = [
   { path: "/shopify-configurator-development", changeFrequency: "monthly", priority: 0.9, lastModified: "2026-12-13" },
   { path: "/work", changeFrequency: "monthly", priority: 0.7, lastModified: "2026-12-13" },
   { path: "/work/otto-tiles", changeFrequency: "yearly", priority: 0.6, lastModified: "2026-12-13" },
+  { path: "/shopify-development", changeFrequency: "monthly", priority: 0.8, lastModified: "2026-12-14" },
+  { path: "/wordpress-woocommerce-development", changeFrequency: "monthly", priority: 0.8, lastModified: "2026-12-14" },
+  { path: "/about", changeFrequency: "yearly", priority: 0.5, lastModified: "2026-12-14" },
+  { path: "/contact", changeFrequency: "yearly", priority: 0.5, lastModified: "2026-12-14" },
 ];
 
 export const absoluteUrl = (path: string) => new URL(path, siteUrl).toString();
@@ -209,6 +213,37 @@ export function homepageJsonLd() {
         inLanguage: "en",
         publisher: { "@id": `${siteUrl}/#person` },
       },
+    ],
+  };
+}
+
+/** A simple page (About, Contact) with its breadcrumb trail. */
+export function webPageJsonLd({
+  path,
+  type,
+  name,
+  description,
+  crumbs,
+}: {
+  path: string;
+  type: "AboutPage" | "ContactPage";
+  name: string;
+  description: string;
+  crumbs: readonly Crumb[];
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": type,
+        "@id": `${absoluteUrl(path)}#page`,
+        name,
+        description,
+        url: absoluteUrl(path),
+        isPartOf: { "@id": `${siteUrl}/#website` },
+        about: { "@id": `${siteUrl}/#person` },
+      },
+      breadcrumbJsonLd(crumbs),
     ],
   };
 }

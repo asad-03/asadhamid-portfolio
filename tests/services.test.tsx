@@ -1,3 +1,4 @@
+import { siteContent } from "@/lib/content";
 import { cleanup, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { Services } from "@/components/services";
@@ -55,13 +56,23 @@ describe("Services", () => {
     ]);
   });
 
-  it("contains no arrow or other fake row interaction affordance", () => {
+  it("only shows an arrow where the row links to a real page", () => {
     const { container } = render(<Services />);
+    const rows = container.querySelectorAll(".service");
 
-    for (const row of container.querySelectorAll(".service")) {
-      expect(row.querySelector("svg")).toBeNull();
-      expect(row.querySelector("a, button")).toBeNull();
-    }
+    siteContent.services.forEach((service, index) => {
+      const row = rows[index];
+      const link = row.querySelector("a");
+      if (service.href) {
+        expect(link).toHaveAttribute("href", service.href);
+        expect(row.querySelectorAll("svg")).toHaveLength(1);
+        expect(link?.querySelector("svg")).not.toBeNull();
+      } else {
+        expect(link).toBeNull();
+        expect(row.querySelector("svg")).toBeNull();
+      }
+      expect(row.querySelector("button")).toBeNull();
+    });
     expect(container.querySelector(".service__icon")).toBeNull();
   });
 });
