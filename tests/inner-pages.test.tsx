@@ -104,7 +104,12 @@ describe("work index", () => {
       "href",
       "/work/otto-tiles",
     );
-    expect(screen.getAllByText("Case study coming soon")).toHaveLength(siteContent.projects.length - 1);
+    const isaak = cards.find((card) => within(card).queryByText("ISAAK"));
+    expect(within(isaak!).getByRole("link", { name: /Read the case study/ })).toHaveAttribute(
+      "href",
+      "/work/isaak",
+    );
+    expect(screen.getAllByText("Case study coming soon")).toHaveLength(siteContent.projects.length - 2);
   });
 
   it("filters by platform", async () => {

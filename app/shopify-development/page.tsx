@@ -121,9 +121,10 @@ export default function ShopifyDevelopmentPage() {
               href: "/work/otto-tiles",
             },
             {
-              meta: "Shopify theme · CRO",
+              meta: "Case study",
               title: "ISAAK",
-              body: "A conversion-first storefront for an Australian furniture brand with a deep catalogue.",
+              body: "A theme rebuild for an Australian furniture brand that took conversion from 1.4% to 5.8% on roughly the same ad spend.",
+              href: "/work/isaak",
             },
             {
               meta: "Shopify theme · Email",
