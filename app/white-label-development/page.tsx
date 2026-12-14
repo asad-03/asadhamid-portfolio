@@ -185,7 +185,10 @@ export default function WhiteLabelDevelopmentPage() {
         <ul className="bullet-list">
           <li>An NDA if you want one, signed before the brief.</li>
           <li>Work happens in your accounts, your Slack and your email.</li>
-          <li>No credit in the footer and no developer name in the code.</li>
+          <li>
+            No developer credit in the footer or the code. A project only appears in my portfolio
+            if you agree to it.
+          </li>
           <li>No contact with your client unless you ask for it.</li>
         </ul>
       </PageSection>
