@@ -104,19 +104,22 @@ export default function WordPressDevelopmentPage() {
         <CardGrid
           items={[
             {
-              meta: "WooCommerce",
+              meta: "Case study · WooCommerce",
               title: "Aldan American",
-              body: "A WooCommerce store for an automotive suspension manufacturer, presenting spec-heavy products through a clear buying flow.",
+              body: "One reusable spec table across 100–500 suspension parts, plus better mobile browsing, cart and checkout.",
+              href: "/work/aldan-american",
             },
             {
-              meta: "WordPress · HubSpot",
+              meta: "Case study · WordPress · HubSpot",
               title: "Priority1",
-              body: "A WordPress site for a freight and logistics company, with Feathery form journeys connected to HubSpot.",
+              body: "Instant freight quotes on WordPress, with HubSpot and n8n routing every request to the right salesperson.",
+              href: "/work/priority1",
             },
             {
-              meta: "WordPress · Elementor",
+              meta: "Case study · WordPress · Elementor",
               title: "INCRELEX",
-              body: "A healthcare information site structured so patients, caregivers and clinicians each find what they need.",
+              body: "Patient and healthcare professional sites built from Figma, with Salesforce registration and accurate conversion tracking.",
+              href: "/work/increlex",
             },
           ]}
         />

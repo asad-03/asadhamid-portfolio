@@ -19,13 +19,16 @@ export type SitePage = {
  */
 export const sitePages: readonly SitePage[] = [
   { path: "/", changeFrequency: "monthly", priority: 1, lastModified: "2026-12-13" },
-  { path: "/white-label-development", changeFrequency: "monthly", priority: 0.9, lastModified: "2026-12-13" },
+  { path: "/white-label-development", changeFrequency: "monthly", priority: 0.9, lastModified: "2026-12-17" },
   { path: "/shopify-configurator-development", changeFrequency: "monthly", priority: 0.9, lastModified: "2026-12-13" },
-  { path: "/work", changeFrequency: "monthly", priority: 0.7, lastModified: "2026-12-14" },
+  { path: "/work", changeFrequency: "monthly", priority: 0.7, lastModified: "2026-12-17" },
   { path: "/work/otto-tiles", changeFrequency: "yearly", priority: 0.6, lastModified: "2026-12-13" },
   { path: "/work/isaak", changeFrequency: "yearly", priority: 0.6, lastModified: "2026-12-14" },
+  { path: "/work/priority1", changeFrequency: "yearly", priority: 0.6, lastModified: "2026-12-17" },
+  { path: "/work/aldan-american", changeFrequency: "yearly", priority: 0.6, lastModified: "2026-12-17" },
+  { path: "/work/increlex", changeFrequency: "yearly", priority: 0.6, lastModified: "2026-12-17" },
   { path: "/shopify-development", changeFrequency: "monthly", priority: 0.8, lastModified: "2026-12-14" },
-  { path: "/wordpress-woocommerce-development", changeFrequency: "monthly", priority: 0.8, lastModified: "2026-12-14" },
+  { path: "/wordpress-woocommerce-development", changeFrequency: "monthly", priority: 0.8, lastModified: "2026-12-17" },
   { path: "/about", changeFrequency: "yearly", priority: 0.5, lastModified: "2026-12-14" },
   { path: "/contact", changeFrequency: "yearly", priority: 0.5, lastModified: "2026-12-14" },
 ];

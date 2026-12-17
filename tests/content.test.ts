@@ -83,10 +83,10 @@ describe("agency-first siteContent", () => {
     expect(siteContent.projects.map((project) => project.href)).toEqual([
       "/work/isaak",
       "https://amandajeannyc.com/",
-      "https://increlex.com/",
+      "/work/increlex",
       "/work/otto-tiles",
-      "https://aldanamerican.com/",
-      "https://www.priority1.com/",
+      "/work/aldan-american",
+      "/work/priority1",
     ]);
     expect(siteContent.projects.map((project) => project.image)).toEqual([
       "/projects/project-01.webp",

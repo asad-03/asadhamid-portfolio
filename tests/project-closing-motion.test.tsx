@@ -124,7 +124,7 @@ describe("Project 6 closing cinematic feature", () => {
     ).toBeInTheDocument();
   });
 
-  it("preserves Project 6 content, media, scope, and secure external link", () => {
+  it("preserves Project 6 content, media, scope, and internal case study link", () => {
     const { container } = renderClosingProject();
     const closing = container.querySelector(".featured-project--closing");
     expect(closing).not.toBeNull();
@@ -145,9 +145,8 @@ describe("Project 6 closing cinematic feature", () => {
     const link = within(closing as HTMLElement).getByRole("link", {
       name: `View ${closingProject.title} project`,
     });
-    expect(link).toHaveAttribute("href", closingProject.href);
-    expect(link).toHaveAttribute("target", "_blank");
-    expect(link).toHaveAttribute("rel", "noopener noreferrer");
+    expect(link).toHaveAttribute("href", "/work/priority1");
+    expect(link).not.toHaveAttribute("target");
   });
 
   it("kills the ScrollTrigger and reverts its GSAP context on unmount", async () => {
