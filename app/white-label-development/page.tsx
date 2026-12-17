@@ -73,6 +73,12 @@ const proof = [
     href: "/work/otto-tiles",
   },
   {
+    meta: "WordPress · From Figma",
+    title: "INCRELEX",
+    body: "Built as the agency's development partner: patient and healthcare professional sites from Figma, through MLR review, with Salesforce registration.",
+    href: "/work/increlex",
+  },
+  {
     meta: "Shopify · Configurators",
     title: "Eight pricing and configurator builds",
     body: "Sticker, print, engraving, awards and tile stores where the price depends on the customer's choices.",

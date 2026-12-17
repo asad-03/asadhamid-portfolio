@@ -158,8 +158,8 @@ export const siteContent = {
       summary:
         "A responsive healthcare information site in WordPress and Elementor, structured so patients, caregivers, and clinical audiences each find what they need quickly.",
       image: "/projects/project-03.webp",
-      href: "https://increlex.com/",
-      linkType: "external",
+      href: "/work/increlex",
+      linkType: "internal",
       accent: "#ffd9ca",
     },
     {
@@ -182,8 +182,8 @@ export const siteContent = {
       summary:
         "A custom WordPress + WooCommerce store for an automotive suspension manufacturer, presenting technical, spec-heavy products through a clear, responsive buying flow.",
       image: "/projects/project-05.webp",
-      href: "https://aldanamerican.com/",
-      linkType: "external",
+      href: "/work/aldan-american",
+      linkType: "internal",
       accent: "#b8e6bd",
     },
     {
@@ -194,8 +194,8 @@ export const siteContent = {
       summary:
         "A custom WordPress site for a freight and logistics company, wired with Feathery form journeys and HubSpot so lead capture is structured and sales-ready.",
       image: "/projects/project-06.webp",
-      href: "https://www.priority1.com/",
-      linkType: "external",
+      href: "/work/priority1",
+      linkType: "internal",
       accent: "#ffc36e",
     },
   ] satisfies Project[],

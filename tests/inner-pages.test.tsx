@@ -34,6 +34,21 @@ const pages = [
     title: "Otto Tiles Case Study: Shopify Trade Accounts & Pricing",
   },
   {
+    path: "/work/priority1",
+    load: () => import("@/app/work/priority1/page"),
+    title: "Priority1: Instant Freight Quotes on WordPress – Case Study",
+  },
+  {
+    path: "/work/aldan-american",
+    load: () => import("@/app/work/aldan-american/page"),
+    title: "Aldan American: WooCommerce Store Upgrades – Case Study",
+  },
+  {
+    path: "/work/increlex",
+    load: () => import("@/app/work/increlex/page"),
+    title: "INCRELEX: Patient and HCP WordPress Sites – Case Study",
+  },
+  {
     path: "/shopify-development",
     load: () => import("@/app/shopify-development/page"),
     title: "Shopify Developer for Agencies & Brands – Custom Themes, Speed, CRO",
@@ -109,7 +124,15 @@ describe("work index", () => {
       "href",
       "/work/isaak",
     );
-    expect(screen.getAllByText("Case study coming soon")).toHaveLength(siteContent.projects.length - 2);
+    for (const [name, href] of [
+      ["Priority1", "/work/priority1"],
+      ["Aldan American", "/work/aldan-american"],
+      ["INCRELEX", "/work/increlex"],
+    ]) {
+      const card = cards.find((item) => within(item).queryByText(name));
+      expect(within(card!).getByRole("link", { name: /Read the case study/ })).toHaveAttribute("href", href);
+    }
+    expect(screen.getAllByText("Case study coming soon")).toHaveLength(siteContent.projects.length - 5);
   });
 
   it("filters by platform", async () => {
